@@ -214,3 +214,12 @@ button { cursor: pointer; }
 .template-add:hover { background:#426b50; }
 .template-add:disabled { background:#edf1eb; color:#9aa59a; cursor:default; }
 @media(max-width:640px){.template-row{padding:14px}.template-info p{font-size:11px}}
+
+.share-panel h3 { margin:0 0 8px; color:#304c3a; font-size:16px; }
+.share-divider { height:1px; margin:28px 0; background:#e8ede6; }
+.share-preview { margin-top:22px; padding:20px; border:1px solid #dce8d9; border-radius:10px; background:#f7faf5; }
+.share-preview h3 { margin:8px 0; }
+.share-preview p, .share-preview li { color:#667168; font-size:12px; line-height:1.8; }
+.share-preview ul { padding-left:20px; }
+.share-error { margin-top:14px; color:#a34e46; font-size:12px; }
+.share-panel textarea { overflow-wrap:anywhere; }
