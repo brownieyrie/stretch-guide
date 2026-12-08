@@ -75,6 +75,7 @@ function App() {
   const [notice, setNotice] = useState("");
   const [playback, setPlayback] = useState(null);
   const audioContextRef = useRef(null);
+  const audioKeepAliveRef = useRef(null);
   const wakeLockRef = useRef(null);
 
   useEffect(() => localStorage.setItem("menus", JSON.stringify(menus)), [menus]);
@@ -103,21 +104,30 @@ function App() {
     }
     return audioContextRef.current;
   };
-  // iOS Safariではユーザー操作中にAudioContextを起動しておく必要がある
+  // iOS Safariではメニュー読み上げ中にAudioContextが休止しやすいため、
+  // デッキ再生中は無音に近い小さな信号で音声セッションを維持する
   const unlockAudio = () => {
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
       const resume = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
       resume.then(() => {
-        if (ctx.state !== "running") return;
-        const buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
-        const source = ctx.createBufferSource();
-        source.buffer = buffer;
-        source.connect(ctx.destination);
-        source.start(0);
+        if (ctx.state !== "running" || audioKeepAliveRef.current) return;
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.value = 20;
+        gain.gain.value = 0.00001;
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start();
+        audioKeepAliveRef.current = oscillator;
       }).catch(() => {});
     } catch {}
+  };
+  const stopAudioKeepAlive = () => {
+    try { audioKeepAliveRef.current?.stop(); } catch {}
+    audioKeepAliveRef.current = null;
   };
   const playSound = (frequency, volume, duration, endFrequency = frequency) => {
     if (!settings.volume || !volume) return;
@@ -151,12 +161,14 @@ function App() {
   const beginDeck = (deck) => {
     if (!deck.menuIds.length) { showNotice("メニューが入っていません"); return; }
     window.speechSynthesis?.cancel();
+    stopAudioKeepAlive();
     unlockAudio();
     if ("wakeLock" in navigator) navigator.wakeLock.request("screen").then((lock) => { wakeLockRef.current = lock; }).catch(() => {});
     setPlayback({ deckId: deck.id, menuIndex: 0, rep: 1, remaining: menuMap.get(deck.menuIds[0])?.interval || 1, playing: true, started: false });
   };
   const finishPlayback = () => {
     window.speechSynthesis?.cancel();
+    stopAudioKeepAlive();
     wakeLockRef.current?.release?.();
     wakeLockRef.current = null;
     setPlayback(null);
@@ -180,6 +192,9 @@ function App() {
 
   useEffect(() => {
     if (!playback || !playback.playing || !playback.started || !currentMenu || !currentDeck) return;
+    // 読み上げ後やメニュー切替後も、iOSの音声コンテキストを再開しておく
+    const audioContext = audioContextRef.current;
+    if (audioContext?.state === "suspended") audioContext.resume().catch(() => {});
     const id = window.setInterval(() => {
       setPlayback((p) => {
         if (!p || !p.playing) return p;
