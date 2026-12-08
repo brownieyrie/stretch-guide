@@ -30,12 +30,80 @@ function App() {
   const [menuDraft, setMenuDraft] = useState(null);
   const [deckDraft, setDeckDraft] = useState(null);
   const [notice, setNotice] = useState("");
+  const [playback, setPlayback] = useState(null);
 
   useEffect(() => localStorage.setItem("menus", JSON.stringify(menus)), [menus]);
   useEffect(() => localStorage.setItem("decks", JSON.stringify(decks)), [decks]);
   useEffect(() => localStorage.setItem("settings", JSON.stringify(settings)), [settings]);
 
+
   const menuMap = useMemo(() => new Map(menus.map((m) => [m.id, m])), [menus]);
+  const currentDeck = playback ? decks.find((d) => d.id === playback.deckId) : null;
+  const currentMenu = currentDeck ? menuMap.get(currentDeck.menuIds[playback.menuIndex]) : null;
+  const speak = (message) => {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.lang = "ja-JP";
+    utterance.rate = Number(settings.speechRate) || 1;
+    window.speechSynthesis.speak(utterance);
+  };
+  const playTone = () => {
+    if (!settings.volume) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = 880;
+      gain.gain.setValueAtTime(Number(settings.volume) * 0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+      oscillator.connect(gain); gain.connect(ctx.destination);
+      oscillator.start(); oscillator.stop(ctx.currentTime + 0.14);
+      oscillator.onended = () => ctx.close();
+    } catch {}
+  };
+  const beginDeck = (deck) => {
+    if (!deck.menuIds.length) { showNotice("メニューが入っていません"); return; }
+    window.speechSynthesis?.cancel();
+    setPlayback({ deckId: deck.id, menuIndex: 0, rep: 1, remaining: menuMap.get(deck.menuIds[0])?.interval || 1, playing: true, started: false });
+  };
+  const finishPlayback = () => {
+    window.speechSynthesis?.cancel();
+    setPlayback(null);
+    showNotice("おつかれさまでした！");
+  };
+  const movePlayback = (direction) => setPlayback((p) => {
+    if (!p || !currentDeck) return p;
+    const next = Math.max(0, Math.min(currentDeck.menuIds.length - 1, p.menuIndex + direction));
+    if (next === p.menuIndex) return p;
+    return { ...p, menuIndex: next, rep: 1, remaining: menuMap.get(currentDeck.menuIds[next])?.interval || 1, playing: true, started: false };
+  });
+
+  useEffect(() => {
+    if (!playback || !playback.playing || !currentMenu || !currentDeck) return;
+    const id = window.setInterval(() => {
+      setPlayback((p) => {
+        if (!p || !p.playing) return p;
+        if (p.remaining > 1) return { ...p, remaining: p.remaining - 1 };
+        playTone();
+        if (p.rep < currentMenu.count) return { ...p, rep: p.rep + 1, remaining: currentMenu.interval };
+        if (p.menuIndex < currentDeck.menuIds.length - 1) return { ...p, menuIndex: p.menuIndex + 1, rep: 1, remaining: menuMap.get(currentDeck.menuIds[p.menuIndex + 1])?.interval || 1, started: false };
+        return { ...p, playing: false, remaining: 0, finished: true };
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [playback?.playing, playback?.menuIndex, currentMenu?.interval, currentMenu?.count, currentDeck?.id]);
+
+  useEffect(() => {
+    if (!playback || playback.started || !currentMenu || !currentDeck) return;
+    const intro = playback.menuIndex === 0 ? currentDeck.name + "。開始します。" : "";
+    speak([intro, currentMenu.name, currentMenu.description].filter(Boolean).join("。"));
+    setPlayback((p) => p ? { ...p, started: true } : p);
+  }, [playback?.menuIndex, playback?.started, currentMenu?.id, currentDeck?.id]);
+
   const showNotice = (message) => {
     setNotice(message);
     window.setTimeout(() => setNotice(""), 2600);
@@ -115,7 +183,28 @@ function App() {
 
         {notice && <div className="notice" role="status">{notice}</div>}
 
-        {activeTab === "decks" && (
+
+        {playback && currentMenu && currentDeck && (
+          <section className="playback-panel">
+            <button className="text-button playback-exit" onClick={finishPlayback}>← デッキ一覧へ戻る</button>
+            <div className="eyebrow">NOW STRETCHING · {currentDeck.name}</div>
+            <div className="playback-progress"><span style={{ width: (((playback.menuIndex + (playback.rep - 1) / currentMenu.count) / currentDeck.menuIds.length) * 100) + "%" }} /></div>
+            <div className="playback-count">{playback.menuIndex + 1} / {currentDeck.menuIds.length} メニュー</div>
+            <h2>{currentMenu.name}</h2>
+            <p className="playback-description">{currentMenu.description || "呼吸を止めず、無理のない範囲で行いましょう。"}</p>
+            <div className="timer-number">{playback.finished ? "完了！" : playback.remaining}</div>
+            <div className="timer-caption">{playback.finished ? "すべてのメニューが終了しました" : "次のカウントまで（秒）"}</div>
+            <div className="rep-indicator">回数　<strong>{Math.min(playback.rep, currentMenu.count)}</strong> / {currentMenu.count}</div>
+            {playback.finished ? <button className="primary-button playback-main-button" onClick={finishPlayback}>終了する</button> : <div className="playback-controls">
+              <button className="secondary-button" onClick={() => movePlayback(-1)} disabled={playback.menuIndex === 0}>前へ</button>
+              <button className="primary-button playback-main-button" onClick={() => setPlayback((p) => ({ ...p, playing: !p.playing }))}>{playback.playing ? "一時停止" : "再開"}</button>
+              <button className="secondary-button" onClick={() => movePlayback(1)} disabled={playback.menuIndex >= currentDeck.menuIds.length - 1}>次へ</button>
+            </div>}
+            {!playback.finished && <button className="text-button skip-button" onClick={() => { if (playback.menuIndex >= currentDeck.menuIds.length - 1) finishPlayback(); else movePlayback(1); }}>このメニューをスキップ</button>}
+          </section>
+        )}
+
+        {!playback && activeTab === "decks" && (
           <section className="section">
             {deckDraft ? (
               <form className="editor-panel" onSubmit={saveDeck}>
@@ -133,12 +222,12 @@ function App() {
             ) : <>
               <div className="section-heading"><div><div className="eyebrow">MY PROGRAMS</div><h2>マイデッキ</h2></div><button className="primary-button" onClick={() => setDeckDraft({ name: "", menuIds: [] })}>＋ デッキを作成</button></div>
               {decks.length === 0 ? <div className="empty-state"><div className="empty-icon">✳</div><h2>最初のデッキを作りましょう</h2><p>登録したストレッチメニューを好きな順番に並べて、オリジナルのデッキを作れます。</p><button className="primary-button" onClick={() => setActiveTab("menus")}>先にメニューを登録する</button></div> :
-                <div className="deck-grid">{decks.map((deck) => <article className="deck-card" key={deck.id}><div className="deck-art"><span className="art-orbit orbit-one" /><span className="art-orbit orbit-two" /><span className="art-leaf">✳</span></div><div className="deck-card-body"><div className="deck-meta"><span>{deck.menuIds.length} メニュー</span><span className="meta-dot">·</span><span>約 {formatDuration(deckSeconds(deck))}</span></div><h3>{deck.name}</h3><div className="deck-preview">{deck.menuIds.map((id, i) => <span key={i}>{menuMap.get(id)?.name ?? "（未登録）"}</span>)}</div><div className="card-actions"><button className="secondary-button" onClick={() => setDeckDraft({ ...deck, menuIds: [...deck.menuIds] })}>編集</button><button className="secondary-button" onClick={() => duplicateDeck(deck)}>複製</button><button className="text-button danger" onClick={() => deleteDeck(deck.id)}>削除</button></div></div></article>)}</div>}
+                <div className="deck-grid">{decks.map((deck) => <article className="deck-card" key={deck.id}><div className="deck-art"><span className="art-orbit orbit-one" /><span className="art-orbit orbit-two" /><span className="art-leaf">✳</span></div><div className="deck-card-body"><div className="deck-meta"><span>{deck.menuIds.length} メニュー</span><span className="meta-dot">·</span><span>約 {formatDuration(deckSeconds(deck))}</span></div><h3>{deck.name}</h3><div className="deck-preview">{deck.menuIds.map((id, i) => <span key={i}>{menuMap.get(id)?.name ?? "（未登録）"}</span>)}</div><div className="card-actions"><button className="primary-button" onClick={() => beginDeck(deck)} disabled={!deck.menuIds.length}>▶ 再生</button><button className="secondary-button" onClick={() => setDeckDraft({ ...deck, menuIds: [...deck.menuIds] })}>編集</button><button className="secondary-button" onClick={() => duplicateDeck(deck)}>複製</button><button className="text-button danger" onClick={() => deleteDeck(deck.id)}>削除</button></div></div></article>)}</div>}
             </>}
           </section>
         )}
 
-        {activeTab === "menus" && (
+        {!playback && activeTab === "menus" && (
           <section className="section">
             {menuDraft ? <form className="editor-panel" onSubmit={saveMenu}><div className="section-heading"><div><div className="eyebrow">MENU EDITOR</div><h2>{menuDraft.id ? "メニューを編集" : "新しいメニュー"}</h2></div></div>
               <label className="field-label">メニュー名<input autoFocus required maxLength="60" value={menuDraft.name} onChange={(e) => setMenuDraft({ ...menuDraft, name: e.target.value })} placeholder="例：もも裏のストレッチ" /></label>
@@ -154,7 +243,7 @@ function App() {
           </section>
         )}
 
-        {activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>設定</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">読み上げ速度 <strong>{Number(settings.speechRate).toFixed(1)} 倍</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">カウント音の音量 <strong>{Math.round(settings.volume * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => setSettings({ ...settings, volume: Number(e.target.value) })} /></label><p className="muted">設定はこの端末のブラウザに自動保存されます。</p></div></section>}
+        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>設定</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">読み上げ速度 <strong>{Number(settings.speechRate).toFixed(1)} 倍</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">カウント音の音量 <strong>{Math.round(settings.volume * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => setSettings({ ...settings, volume: Number(e.target.value) })} /></label><p className="muted">設定はこの端末のブラウザに自動保存されます。</p></div></section>}
       </main>
       <footer className="footer">STRETCH GUIDE <span>·</span> MOVE AT YOUR OWN PACE</footer>
     </div>
