@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const starterMenus = [];
 const starterDecks = [];
@@ -31,6 +31,8 @@ function App() {
   const [deckDraft, setDeckDraft] = useState(null);
   const [notice, setNotice] = useState("");
   const [playback, setPlayback] = useState(null);
+  const audioContextRef = useRef(null);
+  const wakeLockRef = useRef(null);
 
   useEffect(() => localStorage.setItem("menus", JSON.stringify(menus)), [menus]);
   useEffect(() => localStorage.setItem("decks", JSON.stringify(decks)), [decks]);
@@ -53,7 +55,9 @@ function App() {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      const ctx = new AudioCtx();
+      const ctx = audioContextRef.current || new AudioCtx();
+      audioContextRef.current = ctx;
+      if (ctx.state === "suspended") ctx.resume();
       const oscillator = ctx.createOscillator();
       const gain = ctx.createGain();
       oscillator.type = "sine";
@@ -68,13 +72,29 @@ function App() {
   const beginDeck = (deck) => {
     if (!deck.menuIds.length) { showNotice("メニューが入っていません"); return; }
     window.speechSynthesis?.cancel();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx && !audioContextRef.current) {
+      try { audioContextRef.current = new AudioCtx(); audioContextRef.current.resume(); } catch {}
+    }
+    if ("wakeLock" in navigator) navigator.wakeLock.request("screen").then((lock) => { wakeLockRef.current = lock; }).catch(() => {});
     setPlayback({ deckId: deck.id, menuIndex: 0, rep: 1, remaining: menuMap.get(deck.menuIds[0])?.interval || 1, playing: true, started: false });
   };
   const finishPlayback = () => {
     window.speechSynthesis?.cancel();
+    wakeLockRef.current?.release?.();
+    wakeLockRef.current = null;
     setPlayback(null);
     showNotice("おつかれさまでした！");
   };
+  useEffect(() => {
+    if (playback && !playback.playing) {
+      wakeLockRef.current?.release?.();
+      wakeLockRef.current = null;
+    } else if (playback?.playing && "wakeLock" in navigator && !wakeLockRef.current) {
+      navigator.wakeLock.request("screen").then((lock) => { wakeLockRef.current = lock; }).catch(() => {});
+    }
+  }, [playback?.playing]);
+
   const movePlayback = (direction) => setPlayback((p) => {
     if (!p || !currentDeck) return p;
     const next = Math.max(0, Math.min(currentDeck.menuIds.length - 1, p.menuIndex + direction));
