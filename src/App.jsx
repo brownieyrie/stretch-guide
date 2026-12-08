@@ -2,6 +2,49 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const starterMenus = [];
 const starterDecks = [];
+const templates = [
+  ["腹筋（クランチ）","仰向けで膝を立て、肩甲骨が浮く程度に上体を丸めます。",30,2],
+  ["レッグレイズ","仰向けで脚を伸ばし、腰を反らさずゆっくり脚を上下します。",30,2],
+  ["プランク","肘を肩の真下につき、頭からかかとまで一直線を保ちます。",30,2],
+  ["サイドプランク（右）","右肘を床につき、身体を横向きに一直線に保ちます。",20,2],
+  ["サイドプランク（左）","左肘を床につき、身体を横向きに一直線に保ちます。",20,2],
+  ["スクワット","足を肩幅に開き、お尻を後ろに引きながらゆっくり腰を下ろします。",30,2],
+  ["ワイドスクワット","足を広めに開き、膝とつま先を外へ向けて腰を下ろします。",30,2],
+  ["ランジ（右）","右足を前に踏み出し、上体を起こしたまま腰を落とします。",30,2],
+  ["ランジ（左）","左足を前に踏み出し、上体を起こしたまま腰を落とします。",30,2],
+  ["カーフレイズ","立った姿勢でかかとをゆっくり上げ下げします。",20,2],
+  ["腕立て伏せ","手を肩幅より少し広くつき、身体を一直線にして胸を下ろします。",30,2],
+  ["膝つき腕立て伏せ","膝を床につき、身体を一直線に保って腕立て伏せをします。",30,2],
+  ["バードドッグ","四つ這いから右手と左脚を伸ばし、反対側も行います。",30,2],
+  ["ヒップリフト","仰向けで膝を立て、お尻を持ち上げてゆっくり下ろします。",30,2],
+  ["キャット＆カウ","四つ這いで背中を丸め、次に胸を開いて背中を反らします。",30,2],
+  ["チャイルドポーズ","正座から上体を前に倒し、腕を伸ばして呼吸します。",30,2],
+  ["ダウンドッグ","手足で床を押し、お尻を高く持ち上げて身体を逆V字にします。",30,2],
+  ["コブラのポーズ","うつ伏せから手で床を押し、胸を無理なく持ち上げます。",20,2],
+  ["戦士のポーズⅠ","前後に足を開き、前膝を曲げて両腕を上に伸ばします。",30,2],
+  ["戦士のポーズⅡ","足を大きく開き、前膝を曲げて両腕を肩の高さに広げます。",30,2],
+  ["三角のポーズ","脚を広げ、片手をすねに添えて反対の腕を上に伸ばします。",30,2],
+  ["木のポーズ","片足で立ち、反対の足裏をふくらはぎか太ももに添えます。",20,2],
+  ["座位前屈","脚を前に伸ばして座り、背中を長く保ちながら前屈します。",30,2],
+  ["合せきのポーズ","足裏を合わせて座り、背筋を伸ばして股関節をゆるめます。",30,2],
+  ["鳩のポーズ（右）","右膝を前に曲げ、左脚を後ろに伸ばして股関節をゆるめます。",30,2],
+  ["鳩のポーズ（左）","左膝を前に曲げ、右脚を後ろに伸ばして股関節をゆるめます。",30,2],
+  ["胸のストレッチ","両手を背中側で組み、胸を開いて肩を下げます。",20,2],
+  ["肩回し","肩をすくめるように持ち上げ、後ろへ大きく回します。",20,2],
+  ["首の横伸ばし（右）","右手を頭に添え、首の左側を心地よく伸ばします。",20,2],
+  ["首の横伸ばし（左）","左手を頭に添え、首の右側を心地よく伸ばします。",20,2],
+  [" triceps stretch","片腕を頭の後ろに曲げ、反対の手で肘を軽く支えます。",20,2],
+  ["上腕二頭筋ストレッチ","腕を横に伸ばし、手のひらを外へ向けて胸と腕を伸ばします。",20,2],
+  ["もも裏ストレッチ（右）","右脚を前に伸ばし、背筋を保って股関節から前に倒れます。",30,2],
+  ["もも裏ストレッチ（左）","左脚を前に伸ばし、背筋を保って股関節から前に倒れます。",30,2],
+  ["前ももストレッチ（右）","右足首を持ち、かかとをお尻へ近づけて太もも前を伸ばします。",20,2],
+  ["前ももストレッチ（左）","左足首を持ち、かかとをお尻へ近づけて太もも前を伸ばします。",20,2],
+  ["ふくらはぎストレッチ（右）","右足を後ろに引き、かかとを床につけてふくらはぎを伸ばします。",20,2],
+  ["ふくらはぎストレッチ（左）","左足を後ろに引き、かかとを床につけてふくらはぎを伸ばします。",20,2],
+  ["腸腰筋ストレッチ（右）","右膝を床につくランジ姿勢で、右脚の付け根を伸ばします。",30,2],
+  ["腸腰筋ストレッチ（左）","左膝を床につくランジ姿勢で、左脚の付け根を伸ばします。",30,2],
+  ["休憩・深呼吸","力を抜いてゆっくり呼吸し、水分補給をしましょう。",30,1]
+];
 
 function readStore(key, fallback) {
   try {
@@ -61,7 +104,7 @@ function App() {
       const oscillator = ctx.createOscillator();
       const gain = ctx.createGain();
       oscillator.type = "sine";
-      oscillator.frequency.value = 880;
+      oscillator.frequency.setValueAtTime(660, ctx.currentTime);\n      oscillator.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.18);
       gain.gain.setValueAtTime(Number(settings.volume) * 0.18, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
       oscillator.connect(gain); gain.connect(ctx.destination);
@@ -197,7 +240,7 @@ function App() {
 
         <nav className="tabs" aria-label="メインメニュー">
           <button className={activeTab === "decks" ? "tab active" : "tab"} onClick={() => { setActiveTab("decks"); setDeckDraft(null); setMenuDraft(null); }}>▦ デッキ</button>
-          <button className={activeTab === "menus" ? "tab active" : "tab"} onClick={() => { setActiveTab("menus"); setDeckDraft(null); setMenuDraft(null); }}>☷ メニュー管理</button>
+          <button className={activeTab === "menus" ? "tab active" : "tab"} onClick={() => { setActiveTab("menus"); setDeckDraft(null); setMenuDraft(null); }}>☷ マイメニュー</button>\n          <button className={activeTab === "templates" ? "tab active" : "tab"} onClick={() => { setActiveTab("templates"); setDeckDraft(null); setMenuDraft(null); }}>✳ テンプレート</button>
           <button className={activeTab === "settings" ? "tab active" : "tab"} onClick={() => { setActiveTab("settings"); setDeckDraft(null); setMenuDraft(null); }}>⚙ 設定</button>
         </nav>
 
@@ -252,18 +295,29 @@ function App() {
             {menuDraft ? <form className="editor-panel" onSubmit={saveMenu}><div className="section-heading"><div><div className="eyebrow">MENU EDITOR</div><h2>{menuDraft.id ? "メニューを編集" : "新しいメニュー"}</h2></div></div>
               <label className="field-label">メニュー名<input autoFocus required maxLength="60" value={menuDraft.name} onChange={(e) => setMenuDraft({ ...menuDraft, name: e.target.value })} placeholder="例：もも裏のストレッチ" /></label>
               <label className="field-label">説明<textarea rows="3" maxLength="240" value={menuDraft.description} onChange={(e) => setMenuDraft({ ...menuDraft, description: e.target.value })} placeholder="動き方や姿勢のポイントなど" /></label>
-              <div className="number-fields"><label className="field-label">間隔（秒）<input type="number" min="1" max="3600" required value={menuDraft.interval} onChange={(e) => setMenuDraft({ ...menuDraft, interval: e.target.value })} /></label><label className="field-label">回数<input type="number" min="1" max="999" required value={menuDraft.count} onChange={(e) => setMenuDraft({ ...menuDraft, count: e.target.value })} /></label></div>
-              <p className="duration-hint">目安時間：{formatDuration((Number(menuDraft.interval) || 0) * (Number(menuDraft.count) || 0))}</p>
+              <div className="number-fields"><label className="field-label">設定方法<select value={menuDraft.mode || "interval"} onChange={(e) => setMenuDraft({ ...menuDraft, mode: e.target.value })}><option value="interval">間隔から決める</option><option value="duration">目安時間から決める</option></select></label><label className="field-label">回数<input type="number" min="1" max="999" required value={menuDraft.count} onChange={(e) => setMenuDraft({ ...menuDraft, count: e.target.value })} /></label></div>
+              {(!menuDraft.mode || menuDraft.mode === "interval") ? <label className="field-label">間隔（秒）<input type="number" min="1" max="3600" required value={menuDraft.interval} onChange={(e) => setMenuDraft({ ...menuDraft, interval: e.target.value })} /></label> : <label className="field-label">目安時間（秒）<input type="number" min="1" max="360000" required value={menuDraft.duration ?? ((Number(menuDraft.interval) || 1) * (Number(menuDraft.count) || 1))} onChange={(e) => setMenuDraft({ ...menuDraft, duration: e.target.value })} /><span className="field-help">回数で割った間隔：約 {Math.max(1, Math.round((Number(menuDraft.duration ?? ((Number(menuDraft.interval) || 1) * (Number(menuDraft.count) || 1))) || 1) / Math.max(1, Number(menuDraft.count) || 1)))} 秒</span></label>}
+              <p className="duration-hint">目安時間：{formatDuration((Number(menuDraft.mode) === 1 ? Number(menuDraft.duration) : (Number(menuDraft.interval) || 0) * (Number(menuDraft.count) || 0)) || (Number(menuDraft.interval) || 0) * (Number(menuDraft.count) || 0))}</p>
               <div className="editor-actions"><button type="button" className="secondary-button" onClick={() => setMenuDraft(null)}>キャンセル</button><button className="primary-button" type="submit">保存する</button></div>
             </form> : <>
-              <div className="section-heading"><div><div className="eyebrow">MENU LIBRARY</div><h2>メニュー管理</h2></div><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2 })}>＋ メニューを追加</button></div>
-              {menus.length === 0 ? <div className="empty-state"><div className="empty-icon">☷</div><h2>メニューを登録しましょう</h2><p>ストレッチだけでなく、休憩や水分補給もメニューとして登録できます。</p><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2 })}>最初のメニューを作る</button></div> :
+              <div className="section-heading"><div><div className="eyebrow">MENU LIBRARY</div><h2>メニュー管理</h2></div><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2, mode: "interval" })}>＋ メニューを追加</button></div>
+              {menus.length === 0 ? <div className="empty-state"><div className="empty-icon">☷</div><h2>メニューを登録しましょう</h2><p>ストレッチだけでなく、休憩や水分補給もメニューとして登録できます。</p><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2, mode: "interval" })}>最初のメニューを作る</button></div> :
                 <div className="menu-list">{menus.map((menu) => <article className="menu-row" key={menu.id}><div className="menu-row-main"><h3>{menu.name}</h3><p>{menu.description || "説明はありません"}</p><div className="deck-meta"><span>{menu.interval} 秒間隔</span><span className="meta-dot">·</span><span>{menu.count} 回</span><span className="meta-dot">·</span><strong>{formatDuration(menu.interval * menu.count)}</strong></div></div><div className="card-actions"><button className="secondary-button" onClick={() => setMenuDraft({ ...menu })}>編集</button><button className="text-button danger" onClick={() => deleteMenu(menu.id)}>削除</button></div></article>)}</div>}
             </>}
           </section>
         )}
 
-        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>設定</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">読み上げ速度 <strong>{Number(settings.speechRate).toFixed(1)} 倍</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">カウント音の音量 <strong>{Math.round(settings.volume * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => setSettings({ ...settings, volume: Number(e.target.value) })} /></label><p className="muted">設定はこの端末のブラウザに自動保存されます。</p></div></section>}
+
+        {!playback && activeTab === "templates" && (
+          <section className="section">
+            <div className="section-heading"><div><div className="eyebrow">STARTER LIBRARY</div><h2>テンプレートメニュー</h2><p className="muted">気になる運動の＋を押すと、マイメニューに追加されます。</p></div></div>
+            <div className="template-list">{templates.map(([name, description, interval, count], index) => {
+              const exists = menus.some((m) => m.name === name);
+              return <article className="template-row" key={name}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval}秒 × {count}回 · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={name + "を追加"} onClick={() => { setMenus((current) => [...current, { id: makeId(), name, description, interval, count }]); showNotice(name + "をマイメニューに追加しました"); }}>＋</button></article>;
+            })}</div>
+          </section>
+        )}
+\n        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>設定</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">読み上げ速度 <strong>{Number(settings.speechRate).toFixed(1)} 倍</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">カウント音の音量 <strong>{Math.round(settings.volume * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => setSettings({ ...settings, volume: Number(e.target.value) })} /></label><p className="muted">設定はこの端末のブラウザに自動保存されます。</p></div></section>}
       </main>
       <footer className="footer">STRETCH GUIDE <span>·</span> MOVE AT YOUR OWN PACE</footer>
     </div>
