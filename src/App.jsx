@@ -68,7 +68,16 @@ const formatDuration = (seconds) => {
 function App() {
   const [menus, setMenus] = useState(() => readStore("menus", starterMenus));
   const [decks, setDecks] = useState(() => readStore("decks", starterDecks));
-  const [settings, setSettings] = useState(() => readStore("settings", { speechRate: 1, volume: 0.7 }));
+  const [settings, setSettings] = useState(() => {
+    const saved = readStore("settings", { speechRate: 1, volume: 0.7 });
+    const legacyVolume = Number.isFinite(Number(saved.volume)) ? Number(saved.volume) : 0.7;
+    return {
+      speechRate: saved.speechRate ?? 1,
+      speechVolume: saved.speechVolume ?? legacyVolume,
+      tickVolume: saved.tickVolume ?? legacyVolume,
+      transitionVolume: saved.transitionVolume ?? legacyVolume
+    };
+  });
   const [activeTab, setActiveTab] = useState("decks");
   const [menuDraft, setMenuDraft] = useState(null);
   const [deckDraft, setDeckDraft] = useState(null);
@@ -96,6 +105,7 @@ function App() {
     const utterance = new SpeechSynthesisUtterance(message);
     utterance.lang = "ja-JP";
     utterance.rate = Number(settings.speechRate) || 1;
+    utterance.volume = Math.max(0, Math.min(1, Number(settings.speechVolume ?? 0.7)));
     utterance.onend = () => onDone?.();
     utterance.onerror = () => onDone?.();
     window.speechSynthesis.speak(utterance);
@@ -136,8 +146,8 @@ function App() {
     try { audioKeepAliveRef.current?.stop(); } catch {}
     audioKeepAliveRef.current = null;
   };
-  const playSound = (frequency, volume, duration, endFrequency = frequency) => {
-    if (!settings.volume || !volume) return;
+  const playSound = (frequency, volume, duration, endFrequency = frequency, masterVolume = 1) => {
+    if (!masterVolume || !volume) return;
     const schedule = (ctx) => {
       try {
         if (ctx.state !== "running") return;
@@ -147,7 +157,7 @@ function App() {
         oscillator.type = "sine";
         oscillator.frequency.setValueAtTime(frequency, startAt);
         if (endFrequency !== frequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, startAt + duration);
-        gain.gain.setValueAtTime(Number(settings.volume) * volume, startAt);
+        gain.gain.setValueAtTime(Number(masterVolume) * volume, startAt);
         gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
         oscillator.connect(gain);
         gain.connect(ctx.destination);
@@ -163,8 +173,8 @@ function App() {
     } catch {}
   };
   // 各秒の小さなピッ音と、回数・メニュー切替時の大きなポーン音
-  const playTick = () => playSound(1250, 0.045, 0.045);
-  const playTone = () => playSound(660, 0.22, 0.24, 990);
+  const playTick = () => playSound(1250, 0.045, 0.045, 1250, Number(settings.tickVolume ?? 0.7));
+  const playTone = () => playSound(660, 0.22, 0.24, 990, Number(settings.transitionVolume ?? 0.7));
   const beginDeck = (deck) => {
     if (!deck.menuIds.length) { showNotice("メニューが入っていません"); return; }
     window.speechSynthesis?.cancel();
@@ -451,7 +461,7 @@ function App() {
           </section>
         )}
 
-        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>設定</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">読み上げ速度 <strong>{Number(settings.speechRate).toFixed(1)} 倍</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">カウント音の音量 <strong>{Math.round(settings.volume * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => setSettings({ ...settings, volume: Number(e.target.value) })} /></label><p className="muted">設定はこの端末のブラウザに自動保存されます。</p></div></section>}
+        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>設定</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">読み上げ速度 <strong>{Number(settings.speechRate).toFixed(1)} 倍</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">読み上げ音量 <strong>{Math.round((settings.speechVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.speechVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, speechVolume: Number(e.target.value) })} /></label><label className="field-label">1秒ごとのカウント音量（ピッ） <strong>{Math.round((settings.tickVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.tickVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, tickVolume: Number(e.target.value) })} /></label><label className="field-label">メニュー切り替え音量（ポーン） <strong>{Math.round((settings.transitionVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.transitionVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, transitionVolume: Number(e.target.value) })} /></label><p className="muted">設定はこの端末のブラウザに自動保存されます。</p></div></section>}
       </main>
       <footer className="footer">STRETCH GUIDE <span>·</span> MOVE AT YOUR OWN PACE</footer>
     </div>
