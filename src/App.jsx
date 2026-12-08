@@ -183,12 +183,16 @@ function App() {
     }
   }, [playback?.playing]);
 
-  const movePlayback = (direction) => setPlayback((p) => {
-    if (!p || !currentDeck) return p;
-    const next = Math.max(0, Math.min(currentDeck.menuIds.length - 1, p.menuIndex + direction));
-    if (next === p.menuIndex) return p;
-    return { ...p, menuIndex: next, rep: 1, remaining: menuMap.get(currentDeck.menuIds[next])?.interval || 1, playing: true, started: false };
-  });
+  const movePlayback = (direction) => {
+    // 手動で移動した場合は、iOS Safariのユーザー操作権限内で音声を再開する
+    unlockAudio();
+    setPlayback((p) => {
+      if (!p || !currentDeck) return p;
+      const next = Math.max(0, Math.min(currentDeck.menuIds.length - 1, p.menuIndex + direction));
+      if (next === p.menuIndex) return p;
+      return { ...p, menuIndex: next, rep: 1, remaining: menuMap.get(currentDeck.menuIds[next])?.interval || 1, playing: true, started: false };
+    });
+  };
 
   useEffect(() => {
     if (!playback || !playback.playing || !playback.started || !currentMenu || !currentDeck) return;
@@ -212,6 +216,9 @@ function App() {
     if (!playback || playback.started || !currentMenu || !currentDeck) return;
     const intro = playback.menuIndex === 0 ? currentDeck.name + "。開始します。" : "";
     speak([intro, currentMenu.name, currentMenu.description].filter(Boolean).join("。"), () => {
+      // iOS Safariは読み上げ完了時にWeb Audioを休止することがあるため、
+      // 次のカウント開始直前にAudioContextを明示的に再開する
+      unlockAudio();
       setPlayback((p) => p && p.menuIndex === playback.menuIndex ? { ...p, started: true } : p);
     });
   }, [playback?.menuIndex, playback?.started, currentMenu?.id, currentDeck?.id]);
