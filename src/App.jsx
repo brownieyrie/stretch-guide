@@ -73,6 +73,10 @@ function App() {
   const [menuDraft, setMenuDraft] = useState(null);
   const [deckDraft, setDeckDraft] = useState(null);
   const [notice, setNotice] = useState("");
+  const [shareCode, setShareCode] = useState("");
+  const [importText, setImportText] = useState("");
+  const [importPreview, setImportPreview] = useState(null);
+  const [importError, setImportError] = useState("");
   const [playback, setPlayback] = useState(null);
   const audioContextRef = useRef(null);
   const audioKeepAliveRef = useRef(null);
@@ -275,6 +279,54 @@ function App() {
     showNotice("デッキを複製しました");
   };
 
+
+  const encodeShare = (payload) => {
+    const bytes = new TextEncoder().encode(JSON.stringify(payload));
+    let binary = "";
+    bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+    return "SG1-" + btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  };
+  const createMenuShare = (menu) => {
+    setShareCode(encodeShare({ version: 1, type: "menu", menu: { name: menu.name, description: menu.description || "", interval: menu.interval, count: menu.count } }));
+    setActiveTab("share"); setImportPreview(null); setImportError("");
+  };
+  const createDeckShare = (deck) => {
+    const sharedMenus = deck.menuIds.map((id) => menuMap.get(id)).filter(Boolean).map((m) => ({ name:m.name, description:m.description || "", interval:m.interval, count:m.count }));
+    setShareCode(encodeShare({ version:1, type:"deck", name:deck.name, menus:sharedMenus }));
+    setActiveTab("share"); setImportPreview(null); setImportError("");
+  };
+  const parseShareCode = () => {
+    try {
+      const code=importText.trim();
+      if (!code.startsWith("SG1-") || code.length>100000) throw new Error("共有コードの形式が正しくないか、長すぎます。");
+      const binary=atob(code.slice(4).replace(/-/g,"+").replace(/_/g,"/"));
+      const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,ch=>ch.charCodeAt(0))));
+      const validMenu=m=>m && typeof m.name==="string" && m.name.trim() && m.name.length<=60 && typeof m.description==="string" && m.description.length<=240 && Number.isInteger(m.interval) && m.interval>=1 && m.interval<=3600 && Number.isInteger(m.count) && m.count>=1 && m.count<=999;
+      if(data.version!==1) throw new Error("対応していない共有コードです。");
+      if(data.type==="menu" && validMenu(data.menu)) setImportPreview({type:"menu",menu:data.menu});
+      else if(data.type==="deck" && typeof data.name==="string" && data.name.trim() && data.name.length<=60 && Array.isArray(data.menus) && data.menus.length>0 && data.menus.length<=100 && data.menus.every(validMenu)) setImportPreview({type:"deck",name:data.name,menus:data.menus});
+      else throw new Error("共有データの内容が正しくありません。");
+      setImportError("");
+    } catch(e) { setImportPreview(null); setImportError(e.message || "共有コードを読み込めませんでした。"); }
+  };
+  const importSharedData = () => {
+    if(!importPreview) return;
+    if(importPreview.type==="menu") {
+      setMenus(current=>[...current,{...importPreview.menu,id:makeId()}]);
+      showNotice("共有メニューを追加しました");
+    } else {
+      const added=importPreview.menus.map(m=>({...m,id:makeId()}));
+      setMenus(current=>[...current,...added]);
+      setDecks(current=>[...current,{id:makeId(),name:importPreview.name,menuIds:added.map(m=>m.id)}]);
+      showNotice("共有デッキとメニューを追加しました");
+    }
+    setImportPreview(null); setImportText(""); setActiveTab("decks");
+  };
+  const copyShareCode = async () => {
+    try { await navigator.clipboard.writeText(shareCode); showNotice("共有コードをコピーしました"); }
+    catch { showNotice("コード欄を選択してコピーしてください"); }
+  };
+
   const deckSeconds = (deck) => deck.menuIds.reduce((sum, id) => {
     const menu = menuMap.get(id);
     return sum + (menu ? menu.interval * menu.count : 0);
@@ -301,7 +353,7 @@ function App() {
           <button className={activeTab === "decks" ? "tab active" : "tab"} onClick={() => { setActiveTab("decks"); setDeckDraft(null); setMenuDraft(null); }}>▦ デッキ</button>
           <button className={activeTab === "menus" ? "tab active" : "tab"} onClick={() => { setActiveTab("menus"); setDeckDraft(null); setMenuDraft(null); }}>☷ マイメニュー</button>
           <button className={activeTab === "templates" ? "tab active" : "tab"} onClick={() => { setActiveTab("templates"); setDeckDraft(null); setMenuDraft(null); }}>✳ テンプレート</button>
-          <button className={activeTab === "settings" ? "tab active" : "tab"} onClick={() => { setActiveTab("settings"); setDeckDraft(null); setMenuDraft(null); }}>⚙ 設定</button>
+          <button className={activeTab === "settings" ? "tab active" : "tab"} onClick={() => { setActiveTab("settings"); setDeckDraft(null); setMenuDraft(null); }}>⚙ 設定</button><button className={activeTab === "share" ? "tab active" : "tab"} onClick={() => { setActiveTab("share"); setDeckDraft(null); setMenuDraft(null); }}>⇄ 共有</button>
         </nav>
 
         {notice && <div className="notice" role="status">{notice}</div>}
@@ -345,7 +397,7 @@ function App() {
             ) : <>
               <div className="section-heading"><div><div className="eyebrow">MY PROGRAMS</div><h2>マイデッキ</h2></div><button className="primary-button" onClick={() => setDeckDraft({ name: "", menuIds: [] })}>＋ デッキを作成</button></div>
               {decks.length === 0 ? <div className="empty-state"><div className="empty-icon">✳</div><h2>最初のデッキを作りましょう</h2><p>登録したストレッチメニューを好きな順番に並べて、オリジナルのデッキを作れます。</p><button className="primary-button" onClick={() => setActiveTab("menus")}>先にメニューを登録する</button></div> :
-                <div className="deck-grid">{decks.map((deck) => <article className="deck-card" key={deck.id}><div className="deck-art"><span className="art-orbit orbit-one" /><span className="art-orbit orbit-two" /><span className="art-leaf">✳</span></div><div className="deck-card-body"><div className="deck-meta"><span>{deck.menuIds.length} メニュー</span><span className="meta-dot">·</span><span>約 {formatDuration(deckSeconds(deck))}</span></div><h3>{deck.name}</h3><div className="deck-preview">{deck.menuIds.map((id, i) => <span key={i}>{menuMap.get(id)?.name ?? "（未登録）"}</span>)}</div><div className="card-actions"><button className="primary-button" onClick={() => beginDeck(deck)} disabled={!deck.menuIds.length}>▶ 再生</button><button className="secondary-button" onClick={() => setDeckDraft({ ...deck, menuIds: [...deck.menuIds] })}>編集</button><button className="secondary-button" onClick={() => duplicateDeck(deck)}>複製</button><button className="text-button danger" onClick={() => deleteDeck(deck.id)}>削除</button></div></div></article>)}</div>}
+                <div className="deck-grid">{decks.map((deck) => <article className="deck-card" key={deck.id}><div className="deck-art"><span className="art-orbit orbit-one" /><span className="art-orbit orbit-two" /><span className="art-leaf">✳</span></div><div className="deck-card-body"><div className="deck-meta"><span>{deck.menuIds.length} メニュー</span><span className="meta-dot">·</span><span>約 {formatDuration(deckSeconds(deck))}</span></div><h3>{deck.name}</h3><div className="deck-preview">{deck.menuIds.map((id, i) => <span key={i}>{menuMap.get(id)?.name ?? "（未登録）"}</span>)}</div><div className="card-actions"><button className="primary-button" onClick={() => beginDeck(deck)} disabled={!deck.menuIds.length}>▶ 再生</button><button className="secondary-button" onClick={() => setDeckDraft({ ...deck, menuIds: [...deck.menuIds] })}>編集</button><button className="secondary-button" onClick={() => duplicateDeck(deck)}>複製</button><button className="secondary-button" onClick={() => createDeckShare(deck)}>共有</button><button className="text-button danger" onClick={() => deleteDeck(deck.id)}>削除</button></div></div></article>)}</div>}
             </>}
           </section>
         )}
@@ -362,7 +414,7 @@ function App() {
             </form> : <>
               <div className="section-heading"><div><div className="eyebrow">MENU LIBRARY</div><h2>メニュー管理</h2></div><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2, mode: "interval" })}>＋ メニューを追加</button></div>
               {menus.length === 0 ? <div className="empty-state"><div className="empty-icon">☷</div><h2>メニューを登録しましょう</h2><p>ストレッチだけでなく、休憩や水分補給もメニューとして登録できます。</p><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2, mode: "interval" })}>最初のメニューを作る</button></div> :
-                <div className="menu-list">{menus.map((menu) => <article className="menu-row" key={menu.id}><div className="menu-row-main"><h3>{menu.name}</h3><p>{menu.description || "説明はありません"}</p><div className="deck-meta"><span>{menu.interval} 秒間隔</span><span className="meta-dot">·</span><span>{menu.count} 回</span><span className="meta-dot">·</span><strong>{formatDuration(menu.interval * menu.count)}</strong></div></div><div className="card-actions"><button className="secondary-button" onClick={() => setMenuDraft({ ...menu })}>編集</button><button className="text-button danger" onClick={() => deleteMenu(menu.id)}>削除</button></div></article>)}</div>}
+                <div className="menu-list">{menus.map((menu) => <article className="menu-row" key={menu.id}><div className="menu-row-main"><h3>{menu.name}</h3><p>{menu.description || "説明はありません"}</p><div className="deck-meta"><span>{menu.interval} 秒間隔</span><span className="meta-dot">·</span><span>{menu.count} 回</span><span className="meta-dot">·</span><strong>{formatDuration(menu.interval * menu.count)}</strong></div></div><div className="card-actions"><button className="secondary-button" onClick={() => setMenuDraft({ ...menu })}>編集</button><button className="secondary-button" onClick={() => createMenuShare(menu)}>共有</button><button className="text-button danger" onClick={() => deleteMenu(menu.id)}>削除</button></div></article>)}</div>}
             </>}
           </section>
         )}
@@ -375,6 +427,27 @@ function App() {
               const exists = menus.some((m) => m.name === name);
               return <article className="template-row" key={name}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval}秒 × {count}回 · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={name + "を追加"} onClick={() => { setMenus((current) => [...current, { id: makeId(), name, description, interval, count }]); showNotice(name + "をマイメニューに追加しました"); }}>＋</button></article>;
             })}</div>
+          </section>
+        )}
+
+
+        {!playback && activeTab === "share" && (
+          <section className="section">
+            <div className="section-heading"><div><div className="eyebrow">SHARE & IMPORT</div><h2>共有コード</h2><p className="muted">文字列をコピーするだけで、メニューやデッキを受け渡せます。</p></div></div>
+            <div className="editor-panel share-panel">
+              <h3>共有コードを作る</h3><p className="muted">デッキ一覧またはマイメニューの「共有」からコードを作成できます。</p>
+              {shareCode && <><label className="field-label">共有コード<textarea readOnly rows="5" value={shareCode} onFocus={e=>e.target.select()} /></label><button className="primary-button" onClick={copyShareCode}>コードをコピー</button></>}
+              <div className="share-divider" />
+              <h3>共有コードを読み込む</h3><p className="muted">受け取ったコードを貼り付けて内容を確認してください。</p>
+              <label className="field-label">共有コード<textarea rows="5" value={importText} onChange={e=>{setImportText(e.target.value);setImportPreview(null);setImportError("");}} placeholder="SG1- から始まる共有コードを貼り付け" /></label>
+              <button className="primary-button" onClick={parseShareCode} disabled={!importText.trim()}>内容を確認する</button>
+              {importError && <p className="share-error" role="alert">{importError}</p>}
+              {importPreview && <div className="share-preview"><div className="eyebrow">IMPORT PREVIEW</div>
+                <h3>{importPreview.type==="menu"?"メニュー":"デッキ"}：{importPreview.type==="menu"?importPreview.menu.name:importPreview.name}</h3>
+                {importPreview.type==="menu" ? <p>{importPreview.menu.description || "説明なし"}<br />{importPreview.menu.interval}秒 × {importPreview.menu.count}回（{formatDuration(importPreview.menu.interval*importPreview.menu.count)}）</p> : <><p>{importPreview.menus.length}メニュー · 約{formatDuration(importPreview.menus.reduce((s,m)=>s+m.interval*m.count,0))}</p><ul>{importPreview.menus.map((m,i)=><li key={i}>{m.name}（{formatDuration(m.interval*m.count)}）</li>)}</ul></>}
+                <p className="muted">既存の項目は上書きせず、新しい項目として追加します。</p><button className="primary-button" onClick={importSharedData}>この内容を追加する</button>
+              </div>}
+            </div>
           </section>
         )}
 
