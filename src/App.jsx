@@ -110,9 +110,12 @@ function App() {
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
-      const resume = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
-      resume.then(() => {
-        if (ctx.state !== "running" || audioKeepAliveRef.current) return;
+      // 読み上げ後にiOS側で古い音声ノードだけが残る場合があるため、
+      // 既存ノードを作り直し、ユーザー操作時はAudioContextも必ずresumeする
+      try { audioKeepAliveRef.current?.stop(); } catch {}
+      audioKeepAliveRef.current = null;
+      ctx.resume().then(() => {
+        if (ctx.state !== "running") return;
         const oscillator = ctx.createOscillator();
         const gain = ctx.createGain();
         oscillator.type = "sine";
