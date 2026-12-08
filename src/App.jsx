@@ -33,7 +33,7 @@ const templates = [
   ["肩回し","肩をすくめるように持ち上げ、後ろへ大きく回します。",20,2],
   ["首の横伸ばし（右）","右手を頭に添え、首の左側を心地よく伸ばします。",20,2],
   ["首の横伸ばし（左）","左手を頭に添え、首の右側を心地よく伸ばします。",20,2],
-  [" triceps stretch","片腕を頭の後ろに曲げ、反対の手で肘を軽く支えます。",20,2],
+  ["上腕三頭筋ストレッチ","片腕を頭の後ろに曲げ、反対の手で肘を軽く支えます。",20,2],
   ["上腕二頭筋ストレッチ","腕を横に伸ばし、手のひらを外へ向けて胸と腕を伸ばします。",20,2],
   ["もも裏ストレッチ（右）","右脚を前に伸ばし、背筋を保って股関節から前に倒れます。",30,2],
   ["もも裏ストレッチ（左）","左脚を前に伸ばし、背筋を保って股関節から前に倒れます。",30,2],
@@ -297,7 +297,7 @@ function App() {
               <label className="field-label">説明<textarea rows="3" maxLength="240" value={menuDraft.description} onChange={(e) => setMenuDraft({ ...menuDraft, description: e.target.value })} placeholder="動き方や姿勢のポイントなど" /></label>
               <div className="number-fields"><label className="field-label">設定方法<select value={menuDraft.mode || "interval"} onChange={(e) => setMenuDraft({ ...menuDraft, mode: e.target.value })}><option value="interval">間隔から決める</option><option value="duration">目安時間から決める</option></select></label><label className="field-label">回数<input type="number" min="1" max="999" required value={menuDraft.count} onChange={(e) => setMenuDraft({ ...menuDraft, count: e.target.value })} /></label></div>
               {(!menuDraft.mode || menuDraft.mode === "interval") ? <label className="field-label">間隔（秒）<input type="number" min="1" max="3600" required value={menuDraft.interval} onChange={(e) => setMenuDraft({ ...menuDraft, interval: e.target.value })} /></label> : <label className="field-label">目安時間（秒）<input type="number" min="1" max="360000" required value={menuDraft.duration ?? ((Number(menuDraft.interval) || 1) * (Number(menuDraft.count) || 1))} onChange={(e) => setMenuDraft({ ...menuDraft, duration: e.target.value })} /><span className="field-help">回数で割った間隔：約 {Math.max(1, Math.round((Number(menuDraft.duration ?? ((Number(menuDraft.interval) || 1) * (Number(menuDraft.count) || 1))) || 1) / Math.max(1, Number(menuDraft.count) || 1)))} 秒</span></label>}
-              <p className="duration-hint">目安時間：{formatDuration((Number(menuDraft.mode) === 1 ? Number(menuDraft.duration) : (Number(menuDraft.interval) || 0) * (Number(menuDraft.count) || 0)) || (Number(menuDraft.interval) || 0) * (Number(menuDraft.count) || 0))}</p>
+              <p className="duration-hint">目安時間：{formatDuration((menuDraft.mode === "duration" ? Math.max(1, Math.round((Number(menuDraft.duration) || 1) / Math.max(1, Number(menuDraft.count) || 1))) : (Number(menuDraft.interval) || 0)) * (Number(menuDraft.count) || 0))}</p>
               <div className="editor-actions"><button type="button" className="secondary-button" onClick={() => setMenuDraft(null)}>キャンセル</button><button className="primary-button" type="submit">保存する</button></div>
             </form> : <>
               <div className="section-heading"><div><div className="eyebrow">MENU LIBRARY</div><h2>メニュー管理</h2></div><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2, mode: "interval" })}>＋ メニューを追加</button></div>
