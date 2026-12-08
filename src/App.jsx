@@ -165,7 +165,7 @@ function App() {
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [playback?.playing, playback?.menuIndex, currentMenu?.interval, currentMenu?.count, currentDeck?.id]);
+  }, [playback?.playing, playback?.started, playback?.menuIndex, currentMenu?.interval, currentMenu?.count, currentDeck?.id]);
 
   useEffect(() => {
     if (!playback || playback.started || !currentMenu || !currentDeck) return;
