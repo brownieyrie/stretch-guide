@@ -95,25 +95,54 @@ function App() {
     utterance.onerror = () => onDone?.();
     window.speechSynthesis.speak(utterance);
   };
+  const getAudioContext = () => {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!audioContextRef.current || audioContextRef.current.state === "closed") {
+      audioContextRef.current = new AudioCtx();
+    }
+    return audioContextRef.current;
+  };
+  // iOS Safariではユーザー操作中にAudioContextを起動しておく必要がある
+  const unlockAudio = () => {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const resume = ctx.state === "suspended" ? ctx.resume() : Promise.resolve();
+      resume.then(() => {
+        if (ctx.state !== "running") return;
+        const buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(ctx.destination);
+        source.start(0);
+      }).catch(() => {});
+    } catch {}
+  };
   const playSound = (frequency, volume, duration, endFrequency = frequency) => {
     if (!settings.volume || !volume) return;
+    const schedule = (ctx) => {
+      try {
+        if (ctx.state !== "running") return;
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const startAt = ctx.currentTime;
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, startAt);
+        if (endFrequency !== frequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, startAt + duration);
+        gain.gain.setValueAtTime(Number(settings.volume) * volume, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start(startAt);
+        oscillator.stop(startAt + duration + 0.01);
+      } catch {}
+    };
     try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = audioContextRef.current || new AudioCtx();
-      audioContextRef.current = ctx;
-      if (ctx.state === "suspended") ctx.resume();
-      const oscillator = ctx.createOscillator();
-      const gain = ctx.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(frequency, ctx.currentTime);
-      if (endFrequency !== frequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, ctx.currentTime + duration);
-      gain.gain.setValueAtTime(Number(settings.volume) * volume, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-      oscillator.connect(gain);
-      gain.connect(ctx.destination);
-      oscillator.start();
-      oscillator.stop(ctx.currentTime + duration + 0.01);
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      if (ctx.state === "running") schedule(ctx);
+      else ctx.resume().then(() => schedule(ctx)).catch(() => {});
     } catch {}
   };
   // 各秒の小さなピッ音と、回数・メニュー切替時の大きなポーン音
@@ -122,10 +151,7 @@ function App() {
   const beginDeck = (deck) => {
     if (!deck.menuIds.length) { showNotice("メニューが入っていません"); return; }
     window.speechSynthesis?.cancel();
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtx && !audioContextRef.current) {
-      try { audioContextRef.current = new AudioCtx(); audioContextRef.current.resume(); } catch {}
-    }
+    unlockAudio();
     if ("wakeLock" in navigator) navigator.wakeLock.request("screen").then((lock) => { wakeLockRef.current = lock; }).catch(() => {});
     setPlayback({ deckId: deck.id, menuIndex: 0, rep: 1, remaining: menuMap.get(deck.menuIds[0])?.interval || 1, playing: true, started: false });
   };
