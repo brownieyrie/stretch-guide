@@ -85,16 +85,18 @@ function App() {
   const menuMap = useMemo(() => new Map(menus.map((m) => [m.id, m])), [menus]);
   const currentDeck = playback ? decks.find((d) => d.id === playback.deckId) : null;
   const currentMenu = currentDeck ? menuMap.get(currentDeck.menuIds[playback.menuIndex]) : null;
-  const speak = (message) => {
-    if (!("speechSynthesis" in window)) return;
+  const speak = (message, onDone) => {
+    if (!("speechSynthesis" in window) || !message) { onDone?.(); return; }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(message);
     utterance.lang = "ja-JP";
     utterance.rate = Number(settings.speechRate) || 1;
+    utterance.onend = () => onDone?.();
+    utterance.onerror = () => onDone?.();
     window.speechSynthesis.speak(utterance);
   };
-  const playTone = () => {
-    if (!settings.volume) return;
+  const playSound = (frequency, volume, duration, endFrequency = frequency) => {
+    if (!settings.volume || !volume) return;
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
@@ -104,14 +106,19 @@ function App() {
       const oscillator = ctx.createOscillator();
       const gain = ctx.createGain();
       oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(660, ctx.currentTime);\n      oscillator.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.18);
-      gain.gain.setValueAtTime(Number(settings.volume) * 0.18, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
-      oscillator.connect(gain); gain.connect(ctx.destination);
-      oscillator.start(); oscillator.stop(ctx.currentTime + 0.14);
-      oscillator.onended = () => ctx.close();
+      oscillator.frequency.setValueAtTime(frequency, ctx.currentTime);
+      if (endFrequency !== frequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, ctx.currentTime + duration);
+      gain.gain.setValueAtTime(Number(settings.volume) * volume, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start();
+      oscillator.stop(ctx.currentTime + duration + 0.01);
     } catch {}
   };
+  // 各秒の小さなピッ音と、回数・メニュー切替時の大きなポーン音
+  const playTick = () => playSound(1250, 0.045, 0.045);
+  const playTone = () => playSound(660, 0.22, 0.24, 990);
   const beginDeck = (deck) => {
     if (!deck.menuIds.length) { showNotice("メニューが入っていません"); return; }
     window.speechSynthesis?.cancel();
@@ -146,11 +153,11 @@ function App() {
   });
 
   useEffect(() => {
-    if (!playback || !playback.playing || !currentMenu || !currentDeck) return;
+    if (!playback || !playback.playing || !playback.started || !currentMenu || !currentDeck) return;
     const id = window.setInterval(() => {
       setPlayback((p) => {
         if (!p || !p.playing) return p;
-        if (p.remaining > 1) return { ...p, remaining: p.remaining - 1 };
+        if (p.remaining > 1) { playTick(); return { ...p, remaining: p.remaining - 1 }; }
         playTone();
         if (p.rep < currentMenu.count) return { ...p, rep: p.rep + 1, remaining: currentMenu.interval };
         if (p.menuIndex < currentDeck.menuIds.length - 1) return { ...p, menuIndex: p.menuIndex + 1, rep: 1, remaining: menuMap.get(currentDeck.menuIds[p.menuIndex + 1])?.interval || 1, started: false };
@@ -163,8 +170,9 @@ function App() {
   useEffect(() => {
     if (!playback || playback.started || !currentMenu || !currentDeck) return;
     const intro = playback.menuIndex === 0 ? currentDeck.name + "。開始します。" : "";
-    speak([intro, currentMenu.name, currentMenu.description].filter(Boolean).join("。"));
-    setPlayback((p) => p ? { ...p, started: true } : p);
+    speak([intro, currentMenu.name, currentMenu.description].filter(Boolean).join("。"), () => {
+      setPlayback((p) => p && p.menuIndex === playback.menuIndex ? { ...p, started: true } : p);
+    });
   }, [playback?.menuIndex, playback?.started, currentMenu?.id, currentDeck?.id]);
 
   const showNotice = (message) => {
@@ -174,13 +182,13 @@ function App() {
 
   const saveMenu = (event) => {
     event.preventDefault();
-    const data = {
-      ...menuDraft,
-      name: menuDraft.name.trim(),
-      description: menuDraft.description.trim(),
-      interval: Math.max(1, Number(menuDraft.interval) || 1),
-      count: Math.max(1, Number(menuDraft.count) || 1),
-    };
+    const count = Math.max(1, Math.min(999, Number(menuDraft.count) || 1));
+    const interval = menuDraft.mode === "duration"
+      ? Math.max(1, Math.round((Number(menuDraft.duration) || count) / count))
+      : Math.max(1, Number(menuDraft.interval) || 1);
+    const data = { ...menuDraft, name: menuDraft.name.trim(), description: menuDraft.description.trim(), interval, count };
+    delete data.mode;
+    delete data.duration;
     if (!data.name) return;
     if (data.id) setMenus((current) => current.map((m) => m.id === data.id ? data : m));
     else setMenus((current) => [...current, { ...data, id: makeId() }]);
@@ -240,7 +248,8 @@ function App() {
 
         <nav className="tabs" aria-label="メインメニュー">
           <button className={activeTab === "decks" ? "tab active" : "tab"} onClick={() => { setActiveTab("decks"); setDeckDraft(null); setMenuDraft(null); }}>▦ デッキ</button>
-          <button className={activeTab === "menus" ? "tab active" : "tab"} onClick={() => { setActiveTab("menus"); setDeckDraft(null); setMenuDraft(null); }}>☷ マイメニュー</button>\n          <button className={activeTab === "templates" ? "tab active" : "tab"} onClick={() => { setActiveTab("templates"); setDeckDraft(null); setMenuDraft(null); }}>✳ テンプレート</button>
+          <button className={activeTab === "menus" ? "tab active" : "tab"} onClick={() => { setActiveTab("menus"); setDeckDraft(null); setMenuDraft(null); }}>☷ マイメニュー</button>
+          <button className={activeTab === "templates" ? "tab active" : "tab"} onClick={() => { setActiveTab("templates"); setDeckDraft(null); setMenuDraft(null); }}>✳ テンプレート</button>
           <button className={activeTab === "settings" ? "tab active" : "tab"} onClick={() => { setActiveTab("settings"); setDeckDraft(null); setMenuDraft(null); }}>⚙ 設定</button>
         </nav>
 
@@ -317,7 +326,8 @@ function App() {
             })}</div>
           </section>
         )}
-\n        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>設定</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">読み上げ速度 <strong>{Number(settings.speechRate).toFixed(1)} 倍</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">カウント音の音量 <strong>{Math.round(settings.volume * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => setSettings({ ...settings, volume: Number(e.target.value) })} /></label><p className="muted">設定はこの端末のブラウザに自動保存されます。</p></div></section>}
+
+        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>設定</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">読み上げ速度 <strong>{Number(settings.speechRate).toFixed(1)} 倍</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">カウント音の音量 <strong>{Math.round(settings.volume * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(e) => setSettings({ ...settings, volume: Number(e.target.value) })} /></label><p className="muted">設定はこの端末のブラウザに自動保存されます。</p></div></section>}
       </main>
       <footer className="footer">STRETCH GUIDE <span>·</span> MOVE AT YOUR OWN PACE</footer>
     </div>
