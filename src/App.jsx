@@ -68,19 +68,162 @@ const formatDuration = (seconds) => {
 
 const translations = {"en":{"音声で、心地よく続ける。":"Keep moving comfortably with voice guidance.","今日の身体に、":"For your body today,","ちょうどいいストレッチ。":"the right stretch.","メニューを組み合わせて、自分だけのストレッチ時間をつくりましょう。":"Combine routines and create your own stretching session.","メインメニュー":"Main menu","▦ デッキ":"▦ Decks","☷ マイメニュー":"☷ My routines","✳ テンプレート":"✳ Templates","⚙ 設定":"⚙ Settings","⇄ 共有":"⇄ Share","← デッキ一覧へ戻る":"← Back to decks","呼吸を止めず、無理のない範囲で行いましょう。":"Breathe continuously and stay within a comfortable range.","完了！":"Complete!","すべてのメニューが終了しました":"All routines are complete","次のカウントまで（秒）":"Seconds until next count","回数　":"Rep ","終了する":"Finish","前へ":"Previous","一時停止":"Pause","再開":"Resume","次へ":"Next","このメニューをスキップ":"Skip this routine","デッキを編集":"Edit deck","新しいデッキ":"New deck","デッキ名":"Deck name","例：朝の全身ストレッチ":"e.g. Morning full-body stretch","メニューを追加":"Add routine","先にメニューを登録してください。":"Please add routines first.","デッキの順番":"Deck order","まだメニューがありません。":"No routines added yet.","削除されたメニュー":"Deleted routine","削除":"Delete","キャンセル":"Cancel","保存する":"Save","マイデッキ":"My decks","＋ デッキを作成":"＋ Create deck","最初のデッキを作りましょう":"Create your first deck","登録したストレッチメニューを好きな順番に並べて、オリジナルのデッキを作れます。":"Arrange your saved routines in any order to create your own deck.","先にメニューを登録する":"Add routines first","（未登録）":"(Unavailable)","▶ 再生":"▶ Play","編集":"Edit","複製":"Duplicate","共有":"Share","メニューを編集":"Edit routine","新しいメニュー":"New routine","メニュー名":"Routine name","例：もも裏のストレッチ":"e.g. Hamstring stretch","説明":"Description","動き方や姿勢のポイントなど":"Movement and posture tips","設定方法":"Timing method","間隔から決める":"Set by interval","目安時間から決める":"Set by total duration","回数":"Repetitions","間隔（秒）":"Interval (seconds)","目安時間（秒）":"Target duration (seconds)","メニュー管理":"Routine library","＋ メニューを追加":"＋ Add routine","メニューを登録しましょう":"Add your first routine","ストレッチだけでなく、休憩や水分補給もメニューとして登録できます。":"You can add breaks and hydration reminders as well as stretches.","最初のメニューを作る":"Create your first routine","説明はありません":"No description","テンプレートメニュー":"Routine templates","気になる運動の＋を押すと、マイメニューに追加されます。":"Tap ＋ on an exercise to add it to My routines.","を追加":"Add ","共有コード":"Share code","文字列をコピーするだけで、メニューやデッキを受け渡せます。":"Share routines and decks by simply copying a text code.","共有コードを作る":"Create a share code","デッキ一覧またはマイメニューの「共有」からコードを作成できます。":"Create a code using Share from a deck or routine.","コードをコピー":"Copy code","共有コードを読み込む":"Import a share code","受け取ったコードを貼り付けて内容を確認してください。":"Paste a code you received to preview its contents.","SG1- から始まる共有コードを貼り付け":"Paste a share code starting with SG1-","内容を確認する":"Preview code","メニュー":"Routine","デッキ":"Deck","説明なし":"No description","既存の項目は上書きせず、新しい項目として追加します。":"Existing items will not be overwritten. New items will be added.","この内容を追加する":"Add this content","設定":"Settings","読み上げ速度":"Speech rate","倍":"x","読み上げ音量":"Speech volume","1秒ごとのカウント音量（ピッ）":"Per-second tick volume (beep)","メニュー切り替え音量（ポーン）":"Routine transition volume (tone)","設定はこの端末のブラウザに自動保存されます。":"Settings are saved automatically in this browser.","メニューが入っていません":"This deck has no routines.","おつかれさまでした！":"Great work!","メニューを保存しました":"Routine saved","このメニューを削除しますか？デッキ内からも取り除かれます。":"Delete this routine? It will also be removed from decks.","メニューを削除しました":"Routine deleted","デッキを保存しました":"Deck saved","このデッキを削除しますか？":"Delete this deck?","デッキを削除しました":"Deck deleted","（コピー）":" (copy)","デッキを複製しました":"Deck duplicated","共有コードの形式が正しくないか、長すぎます。":"The share code is invalid or too long.","対応していない共有コードです。":"This share code version is not supported.","共有データの内容が正しくありません。":"The shared data is invalid.","共有コードを読み込めませんでした。":"Could not read the share code.","共有メニューを追加しました":"Shared routine added","共有デッキとメニューを追加しました":"Shared deck and routines added","共有コードをコピーしました":"Share code copied","コード欄を選択してコピーしてください":"Select the code field and copy it manually","表示言語":"Display language","端末の言語に合わせる":"Automatic (device language)","日本語":"Japanese","英語":"English"},"ko":{"▦ デッキ":"▦ 루틴 세트","☷ マイメニュー":"☷ 내 루틴","✳ テンプレート":"✳ 템플릿","⚙ 設定":"⚙ 설정","⇄ 共有":"⇄ 공유","マイデッキ":"내 루틴 세트","メニュー管理":"루틴 관리","テンプレートメニュー":"루틴 템플릿","共有コード":"공유 코드","共有コードを作る":"공유 코드 만들기","共有コードを読み込む":"공유 코드 가져오기","読み上げ速度":"음성 안내 속도","読み上げ音量":"음성 안내 볼륨","表示言語":"표시 언어","端末の言語に合わせる":"자동 (기기 언어)","保存する":"저장","キャンセル":"취소","削除":"삭제","編集":"편집","複製":"복제","共有":"공유","▶ 再生":"▶ 시작","一時停止":"일시정지","再開":"계속하기","前へ":"이전","次へ":"다음","終了する":"종료","この内容を追加する":"이 내용 추가","日本語":"일본어","英語":"영어"},"zh-CN":{"▦ デッキ":"▦ 训练计划","☷ マイメニュー":"☷ 我的动作","✳ テンプレート":"✳ 模板","⚙ 設定":"⚙ 设置","⇄ 共有":"⇄ 分享","マイデッキ":"我的训练计划","メニュー管理":"动作管理","テンプレートメニュー":"动作模板","共有コード":"分享代码","共有コードを作る":"创建分享代码","共有コードを読み込む":"导入分享代码","読み上げ速度":"语音速度","読み上げ音量":"语音音量","表示言語":"显示语言","端末の言語に合わせる":"自动（设备语言）","保存する":"保存","キャンセル":"取消","削除":"删除","編集":"编辑","複製":"复制","共有":"分享","▶ 再生":"▶ 开始","一時停止":"暂停","再開":"继续","前へ":"上一个","次へ":"下一个","終了する":"结束","この内容を追加する":"添加此内容","日本語":"日语","英語":"英语"},"es":{"▦ デッキ":"▦ Rutinas","☷ マイメニュー":"☷ Mis ejercicios","✳ テンプレート":"✳ Plantillas","⚙ 設定":"⚙ Ajustes","⇄ 共有":"⇄ Compartir","マイデッキ":"Mis rutinas","メニュー管理":"Mis ejercicios","テンプレートメニュー":"Plantillas de ejercicios","共有コード":"Código para compartir","共有コードを作る":"Crear código","共有コードを読み込む":"Importar código","読み上げ速度":"Velocidad de voz","読み上げ音量":"Volumen de voz","表示言語":"Idioma de la interfaz","端末の言語に合わせる":"Automático (idioma del dispositivo)","保存する":"Guardar","キャンセル":"Cancelar","削除":"Eliminar","編集":"Editar","複製":"Duplicar","共有":"Compartir","▶ 再生":"▶ Iniciar","一時停止":"Pausar","再開":"Reanudar","前へ":"Anterior","次へ":"Siguiente","終了する":"Finalizar","この内容を追加する":"Añadir contenido","日本語":"Japonés","英語":"Inglés"},"fr":{"▦ デッキ":"▦ Programmes","☷ マイメニュー":"☷ Mes exercices","✳ テンプレート":"✳ Modèles","⚙ 設定":"⚙ Paramètres","⇄ 共有":"⇄ Partager","マイデッキ":"Mes programmes","メニュー管理":"Mes exercices","テンプレートメニュー":"Modèles d’exercices","共有コード":"Code de partage","共有コードを作る":"Créer un code","共有コードを読み込む":"Importer un code","読み上げ速度":"Vitesse de la voix","読み上げ音量":"Volume de la voix","表示言語":"Langue d’affichage","端末の言語に合わせる":"Automatique (langue de l’appareil)","保存する":"Enregistrer","キャンセル":"Annuler","削除":"Supprimer","編集":"Modifier","複製":"Dupliquer","共有":"Partager","▶ 再生":"▶ Démarrer","一時停止":"Pause","再開":"Reprendre","前へ":"Précédent","次へ":"Suivant","終了する":"Terminer","この内容を追加する":"Ajouter ce contenu","日本語":"Japonais","英語":"Anglais"}};
 const detectLanguage = () => {
-  const languages = navigator.languages?.length ? navigator.languages : [navigator.language || "ja"];
-  for (const locale of languages) {
-    const normalized = String(locale).toLowerCase();
-    if (normalized.startsWith("ja")) return "ja";
-    if (normalized.startsWith("en")) return "en";
-    if (normalized.startsWith("ko")) return "ko";
-    if (normalized.startsWith("zh")) return "zh-CN";
-    if (normalized.startsWith("es")) return "es";
-    if (normalized.startsWith("fr")) return "fr";
-  }
-  return "en";
+ const languages = navigator.languages?.length ? navigator.languages : [navigator.language || "ja"];
+ for (const locale of languages) { const l=String(locale).toLowerCase(); if(l.startsWith("ja"))return "ja"; if(l.startsWith("en"))return "en"; if(l.startsWith("ko"))return "ko"; if(l.startsWith("zh"))return "zh-CN"; if(l.startsWith("es"))return "es"; if(l.startsWith("fr"))return "fr"; }
+ return "en";
 };
-const localeForLanguage = (language) => ({ ja:"ja-JP", en:"en-US", ko:"ko-KR", "zh-CN":"zh-CN", es:"es-ES", fr:"fr-FR" }[language] || "en-US");
+const localeForLanguage = (language) => ({ja:"ja-JP",en:"en-US",ko:"ko-KR","zh-CN":"zh-CN",es:"es-ES",fr:"fr-FR"}[language] || "en-US");
+
+function App() {
+  const [menus, setMenus] = useState(() => readStore("menus", starterMenus));
+  const [decks, setDecks] = useState(() => readStore("decks", starterDecks));
+  const [settings, setSettings] = useState(() => {
+    const saved = readStore("settings", { speechRate: 1, volume: 0.7 });
+    const legacyVolume = Number.isFinite(Number(saved.volume)) ? Number(saved.volume) : 0.7;
+    return {
+      speechRate: saved.speechRate ?? 1,
+      speechVolume: saved.speechVolume ?? legacyVolume,
+      tickVolume: saved.tickVolume ?? legacyVolume,
+      transitionVolume: saved.transitionVolume ?? legacyVolume,
+      language: saved.language ?? "auto"
+    };
+  });
+  const [activeTab, setActiveTab] = useState("decks");
+  const [menuDraft, setMenuDraft] = useState(null);
+  const [deckDraft, setDeckDraft] = useState(null);
+  const [notice, setNotice] = useState("");
+  const [shareCode, setShareCode] = useState("");
+  const [importText, setImportText] = useState("");
+  const [importPreview, setImportPreview] = useState(null);
+  const [importError, setImportError] = useState("");
+  const [playback, setPlayback] = useState(null);
+  const audioContextRef = useRef(null);
+  const audioKeepAliveRef = useRef(null);
+  const wakeLockRef = useRef(null);
+
+  useEffect(() => localStorage.setItem("menus", JSON.stringify(menus)), [menus]);
+  useEffect(() => localStorage.setItem("decks", JSON.stringify(decks)), [decks]);
+  useEffect(() => localStorage.setItem("settings", JSON.stringify(settings)), [settings]);
+
+
+  const language = settings.language === "auto" ? detectLanguage() : settings.language;
+  const tr = (value) => translations[language]?.[value] ?? translations.en[value] ?? value;
+  const language = settings.language === "auto" ? detectLanguage() : settings.language;
+  const tr = (value) => language === "ja" ? value : (translations[language]?.[value] ?? translations.en[value] ?? value);
+  const menuMap = useMemo(() => new Map(menus.map((m) => [m.id, m])), [menus]);
+  const currentDeck = playback ? decks.find((d) => d.id === playback.deckId) : null;
+  const currentMenu = currentDeck ? menuMap.get(currentDeck.menuIds[playback.menuIndex]) : null;
+  const speak = (message, onDone) => {
+    if (!("speechSynthesis" in window) || !message) { onDone?.(); return; }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.lang = localeForLanguage(language);
+    utterance.rate = Number(settings.speechRate) || 1;
+    utterance.volume = Math.max(0, Math.min(1, Number(settings.speechVolume ?? 0.7)));
+    utterance.onend = () => onDone?.();
+    utterance.onerror = () => onDone?.();
+    window.speechSynthesis.speak(utterance);
+  };
+  const getAudioContext = () => {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!audioContextRef.current || audioContextRef.current.state === "closed") {
+      audioContextRef.current = new AudioCtx();
+    }
+    return audioContextRef.current;
+  };
+  // iOS Safariではメニュー読み上げ中にAudioContextが休止しやすいため、
+  // デッキ再生中は無音に近い小さな信号で音声セッションを維持する
+  const unlockAudio = () => {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      // 読み上げ後にiOS側で古い音声ノードだけが残る場合があるため、
+      // 既存ノードを作り直し、ユーザー操作時はAudioContextも必ずresumeする
+      try { audioKeepAliveRef.current?.stop(); } catch {}
+      audioKeepAliveRef.current = null;
+      ctx.resume().then(() => {
+        if (ctx.state !== "running") return;
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.value = 20;
+        gain.gain.value = 0.00001;
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start();
+        audioKeepAliveRef.current = oscillator;
+      }).catch(() => {});
+    } catch {}
+  };
+  const stopAudioKeepAlive = () => {
+    try { audioKeepAliveRef.current?.stop(); } catch {}
+    audioKeepAliveRef.current = null;
+  };
+  const playSound = (frequency, volume, duration, endFrequency = frequency, masterVolume = 1) => {
+    if (!masterVolume || !volume) return;
+    const schedule = (ctx) => {
+      try {
+        if (ctx.state !== "running") return;
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const startAt = ctx.currentTime;
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, startAt);
+        if (endFrequency !== frequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, startAt + duration);
+        gain.gain.setValueAtTime(Number(masterVolume) * volume, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start(startAt);
+        oscillator.stop(startAt + duration + 0.01);
+      } catch {}
+    };
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      if (ctx.state === "running") schedule(ctx);
+      else ctx.resume().then(() => schedule(ctx)).catch(() => {});
+    } catch {}
+  };
+  // 各秒の小さなピッ音と、回数・メニュー切替時の大きなポーン音
+  const playTick = () => playSound(1250, 0.045, 0.045, 1250, Number(settings.tickVolume ?? 0.7));
+  const playTone = () => playSound(660, 0.22, 0.24, 990, Number(settings.transitionVolume ?? 0.7));
+  const beginDeck = (deck) => {
+    if (!deck.menuIds.length) { showNotice(tr("メニューが入っていません")); return; }
+    window.speechSynthesis?.cancel();
+    stopAudioKeepAlive();
+    unlockAudio();
+    if ("wakeLock" in navigator) navigator.wakeLock.request("screen").then((lock) => { wakeLockRef.current = lock; }).catch(() => {});
+    setPlayback({ deckId: deck.id, menuIndex: 0, rep: 1, remaining: menuMap.get(deck.menuIds[0])?.interval || 1, playing: true, started: false });
+  };
+  const finishPlayback = () => {
+    window.speechSynthesis?.cancel();
+    stopAudioKeepAlive();
+    wakeLockRef.current?.release?.();
+    wakeLockRef.current = null;
+    setPlayback(null);
+    showNotice(tr("おつかれさまでした！"));
+  };
+  useEffect(() => {
+    if (playback && !playback.playing) {
+      wakeLockRef.current?.release?.();
+      wakeLockRef.current = null;
+    } else if (playback?.playing && "wakeLock" in navigator && !wakeLockRef.current) {
+      navigator.wakeLock.request("screen").then((lock) => { wakeLockRef.current = lock; }).catch(() => {});
+    }
+  }, [playback?.playing]);
+
+  const movePlayback = (direction) => {
+    // 手動で移動した場合は、iOS Safariのユーザー操作権限内で音声を再開する
+    unlockAudio();
+    setPlayback((p) => {
+      if (!p || !currentDeck) return p;
+      const next = Math.max(0, Math.min(currentDeck.menuIds.length - 1, p.menuIndex + direction));
+      if (next === p.menuIndex) return p;
+      return { ...p, menuIndex: next, rep: 1, remaining: menuMap.get(currentDeck.menuIds[next])?.interval || 1, playing: true, started: false };
+    });
+  };
 
   useEffect(() => {
     if (!playback || !playback.playing || !playback.started || !currentMenu || !currentDeck) return;
