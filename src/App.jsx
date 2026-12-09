@@ -65,6 +65,23 @@ const formatDuration = (seconds) => {
   return min ? (sec ? `${min}分${sec}秒` : `${min}分`) : `${sec}秒`;
 };
 
+
+const translations = {"en":{"{tr("音声で、心地よく続ける。")}":"Keep moving comfortably with voice guidance.","{tr("今日の身体に、")}":"For your body today,","{tr("ちょうどいいストレッチ。")}":"the right stretch.","{tr("メニューを組み合わせて、自分だけのストレッチ時間をつくりましょう。")}":"Combine routines and create your own stretching session.","メインメニュー":"Main menu","▦ デッキ":"▦ Decks","☷ マイメニュー":"☷ My routines","✳ テンプレート":"✳ Templates","⚙ 設定":"⚙ Settings","⇄ 共有":"⇄ Share","← デッキ一覧へ戻る":"← Back to decks"," メニュー":" routines",tr("呼吸を止めず、無理のない範囲で行いましょう。"):"Breathe continuously and stay within a comfortable range.",tr("完了！"):"Complete!",tr("すべてのメニューが終了しました"):"All routines are complete",tr("次のカウントまで（秒）"):"Seconds until next count","回数　":"Rep ","終了する":"Finish","前へ":"Previous","一時停止":"Pause","再開":"Resume","次へ":"Next","このメニューをスキップ":"Skip this routine","デッキを編集":"Edit deck","新しいデッキ":"New deck","デッキ名":"Deck name","例：朝の全身ストレッチ":"e.g. Morning full-body stretch","メニューを追加":"Add routine","先にメニューを登録してください。":"Please add routines first.","デッキの順番":"Deck order","まだメニューがありません。":"No routines added yet.",tr("削除されたメニュー"):"Deleted routine","削除":"Delete","キャンセル":"Cancel","保存する":"Save","マイデッキ":"My decks","＋ デッキを作成":"＋ Create deck","最初のデッキを作りましょう":"Create your first deck","登録したストレッチメニューを好きな順番に並べて、オリジナルのデッキを作れます。":"Arrange your saved routines in any order to create your own deck.","先にメニューを登録する":"Add routines first",tr("（未登録）"):"(Unavailable)","▶ 再生":"▶ Play","編集":"Edit","複製":"Duplicate","共有":"Share","メニューを編集":"Edit routine","新しいメニュー":"New routine","メニュー名":"Routine name","例：もも裏のストレッチ":"e.g. Hamstring stretch","説明":"Description","動き方や姿勢のポイントなど":"Movement and posture tips","設定方法":"Timing method","間隔から決める":"Set by interval","目安時間から決める":"Set by total duration","回数":"Repetitions","間隔（秒）":"Interval (seconds)","目安時間（秒）":"Target duration (seconds)","回数で割った間隔：約":"Interval per rep: about"," 秒":" sec","目安時間：":"Estimated duration: ","メニュー管理":"Routine library","＋ メニューを追加":"＋ Add routine","メニューを登録しましょう":"Add your first routine","ストレッチだけでなく、休憩や水分補給もメニューとして登録できます。":"You can add breaks and hydration reminders as well as stretches.","最初のメニューを作る":"Create your first routine",tr("説明はありません"):"No description"," 秒間隔":" sec interval"," 回":" reps","テンプレートメニュー":"Routine templates","気になる運動の＋を押すと、マイメニューに追加されます。":"Tap ＋ on an exercise to add it to My routines.","を追加":"Add ","共有コード":"Share code","文字列をコピーするだけで、メニューやデッキを受け渡せます。":"Share routines and decks by simply copying a text code.","共有コードを作る":"Create a share code","デッキ一覧またはマイメニューの「共有」からコードを作成できます。":"Create a code using Share from a deck or routine.","コードをコピー":"Copy code","共有コードを読み込む":"Import a share code","受け取ったコードを貼り付けて内容を確認してください。":"Paste a code you received to preview its contents.","SG1- から始まる共有コードを貼り付け":"Paste a share code starting with SG1-","内容を確認する":"Preview code","メニュー":"Routine","デッキ":"Deck",tr("説明なし"):"No description","メニュー · 約":" routines · approx. ","既存の項目は上書きせず、新しい項目として追加します。":"Existing items will not be overwritten. New items will be added.","この内容を追加する":"Add this content","設定":"Settings","読み上げ速度":"Speech rate","倍":"x","読み上げ音量":"Speech volume","1秒ごとのカウント音量（ピッ）":"Per-second tick volume (beep)","メニュー切り替え音量（ポーン）":"Routine transition volume (tone)","設定はこの端末のブラウザに自動保存されます。":"Settings are saved automatically in this browser.","メニューが入っていません":"This deck has no routines.","おつかれさまでした！":"Great work!","メニューを保存しました":"Routine saved","このメニューを削除しますか？デッキ内からも取り除かれます。":"Delete this routine? It will also be removed from decks.","メニューを削除しました":"Routine deleted","デッキを保存しました":"Deck saved","このデッキを削除しますか？":"Delete this deck?","デッキを削除しました":"Deck deleted","（コピー）":" (copy)","デッキを複製しました":"Deck duplicated","共有コードの形式が正しくないか、長すぎます。":"The share code is invalid or too long.","対応していない共有コードです。":"This share code version is not supported.","共有データの内容が正しくありません。":"The shared data is invalid.","共有コードを読み込めませんでした。":"Could not read the share code.","共有メニューを追加しました":"Shared routine added","共有デッキとメニューを追加しました":"Shared deck and routines added","共有コードをコピーしました":"Share code copied","コード欄を選択してコピーしてください":"Select the code field and copy it manually","表示言語":"Display language","端末の言語に合わせる":"Automatic (device language)","日本語":"Japanese","英語":"English"},"ko":{"表示言語":"표시 언어","端末の言語に合わせる":"자동 (기기 언어)","日本語":"일본어","英語":"영어","設定":"설정"},"zh-CN":{"表示言語":"显示语言","端末の言語に合わせる":"自动（设备语言）","日本語":"日语","英語":"英语","設定":"设置"},"es":{"表示言語":"Idioma de la interfaz","端末の言語に合わせる":"Automático (idioma del dispositivo)","日本語":"Japonés","英語":"Inglés","設定":"Ajustes"},"fr":{"表示言語":"Langue d’affichage","端末の言語に合わせる":"Automatique (langue de l’appareil)","日本語":"Japonais","英語":"Anglais","設定":"Paramètres"}};
+const detectLanguage = () => {
+  const languages = navigator.languages?.length ? navigator.languages : [navigator.language || "ja"];
+  for (const locale of languages) {
+    const normalized = String(locale).toLowerCase();
+    if (normalized.startsWith("ja")) return "ja";
+    if (normalized.startsWith("en")) return "en";
+    if (normalized.startsWith("ko")) return "ko";
+    if (normalized.startsWith("zh")) return "zh-CN";
+    if (normalized.startsWith("es")) return "es";
+    if (normalized.startsWith("fr")) return "fr";
+  }
+  return "en";
+};
+const localeForLanguage = (language) => ({ ja:"ja-JP", en:"en-US", ko:"ko-KR", "zh-CN":"zh-CN", es:"es-ES", fr:"fr-FR" }[language] || "en-US");
+
 function App() {
   const [menus, setMenus] = useState(() => readStore("menus", starterMenus));
   const [decks, setDecks] = useState(() => readStore("decks", starterDecks));
@@ -75,7 +92,8 @@ function App() {
       speechRate: saved.speechRate ?? 1,
       speechVolume: saved.speechVolume ?? legacyVolume,
       tickVolume: saved.tickVolume ?? legacyVolume,
-      transitionVolume: saved.transitionVolume ?? legacyVolume
+      transitionVolume: saved.transitionVolume ?? legacyVolume,
+      language: saved.language ?? "auto"
     };
   });
   const [activeTab, setActiveTab] = useState("decks");
@@ -96,6 +114,8 @@ function App() {
   useEffect(() => localStorage.setItem("settings", JSON.stringify(settings)), [settings]);
 
 
+  const language = settings.language === "auto" ? detectLanguage() : settings.language;
+  const tr = (value) => translations[language]?.[value] ?? translations.en[value] ?? value;
   const menuMap = useMemo(() => new Map(menus.map((m) => [m.id, m])), [menus]);
   const currentDeck = playback ? decks.find((d) => d.id === playback.deckId) : null;
   const currentMenu = currentDeck ? menuMap.get(currentDeck.menuIds[playback.menuIndex]) : null;
@@ -103,7 +123,7 @@ function App() {
     if (!("speechSynthesis" in window) || !message) { onDone?.(); return; }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(message);
-    utterance.lang = "ja-JP";
+    utterance.lang = localeForLanguage(language);
     utterance.rate = Number(settings.speechRate) || 1;
     utterance.volume = Math.max(0, Math.min(1, Number(settings.speechVolume ?? 0.7)));
     utterance.onend = () => onDone?.();
@@ -176,7 +196,7 @@ function App() {
   const playTick = () => playSound(1250, 0.045, 0.045, 1250, Number(settings.tickVolume ?? 0.7));
   const playTone = () => playSound(660, 0.22, 0.24, 990, Number(settings.transitionVolume ?? 0.7));
   const beginDeck = (deck) => {
-    if (!deck.menuIds.length) { showNotice("メニューが入っていません"); return; }
+    if (!deck.menuIds.length) { showNotice(tr("メニューが入っていません")); return; }
     window.speechSynthesis?.cancel();
     stopAudioKeepAlive();
     unlockAudio();
@@ -189,7 +209,7 @@ function App() {
     wakeLockRef.current?.release?.();
     wakeLockRef.current = null;
     setPlayback(null);
-    showNotice("おつかれさまでした！");
+    showNotice(tr("おつかれさまでした！"));
   };
   useEffect(() => {
     if (playback && !playback.playing) {
@@ -231,7 +251,7 @@ function App() {
 
   useEffect(() => {
     if (!playback || playback.started || !currentMenu || !currentDeck) return;
-    const intro = playback.menuIndex === 0 ? currentDeck.name + "。開始します。" : "";
+    const intro = playback.menuIndex === 0 ? (language === "ja" ? currentDeck.name + "。開始します。" : currentDeck.name + ". " + (language === "ko" ? "시작합니다." : language === "zh-CN" ? "开始。" : language === "es" ? "Comenzamos." : language === "fr" ? "On commence." : "Starting now.")) : "";
     speak([intro, currentMenu.name, currentMenu.description].filter(Boolean).join("。"), () => {
       // iOS Safariは読み上げ完了時にWeb Audioを休止することがあるため、
       // 次のカウント開始直前にAudioContextを明示的に再開する
@@ -258,14 +278,14 @@ function App() {
     if (data.id) setMenus((current) => current.map((m) => m.id === data.id ? data : m));
     else setMenus((current) => [...current, { ...data, id: makeId() }]);
     setMenuDraft(null);
-    showNotice("メニューを保存しました");
+    showNotice(tr("メニューを保存しました"));
   };
 
   const deleteMenu = (id) => {
-    if (!window.confirm("このメニューを削除しますか？デッキ内からも取り除かれます。")) return;
+    if (!window.confirm(tr("このメニューを削除しますか？デッキ内からも取り除かれます。"))) return;
     setMenus((current) => current.filter((m) => m.id !== id));
     setDecks((current) => current.map((d) => ({ ...d, menuIds: d.menuIds.filter((menuId) => menuId !== id) })));
-    showNotice("メニューを削除しました");
+    showNotice(tr("メニューを削除しました"));
   };
 
   const saveDeck = (event) => {
@@ -275,18 +295,18 @@ function App() {
     if (data.id) setDecks((current) => current.map((d) => d.id === data.id ? data : d));
     else setDecks((current) => [...current, { ...data, id: makeId() }]);
     setDeckDraft(null);
-    showNotice("デッキを保存しました");
+    showNotice(tr("デッキを保存しました"));
   };
 
   const deleteDeck = (id) => {
-    if (!window.confirm("このデッキを削除しますか？")) return;
+    if (!window.confirm(tr("このデッキを削除しますか？"))) return;
     setDecks((current) => current.filter((d) => d.id !== id));
-    showNotice("デッキを削除しました");
+    showNotice(tr("デッキを削除しました"));
   };
 
   const duplicateDeck = (deck) => {
-    setDecks((current) => [...current, { ...deck, id: makeId(), name: `${deck.name}（コピー）` }]);
-    showNotice("デッキを複製しました");
+    setDecks((current) => [...current, { ...deck, id: makeId(), name: `${deck.name}${tr("（コピー）")}` }]);
+    showNotice(tr("デッキを複製しました"));
   };
 
 
@@ -308,33 +328,33 @@ function App() {
   const parseShareCode = () => {
     try {
       const code=importText.trim();
-      if (!code.startsWith("SG1-") || code.length>100000) throw new Error("共有コードの形式が正しくないか、長すぎます。");
+      if (!code.startsWith("SG1-") || code.length>100000) throw new Error(tr("共有コードの形式が正しくないか、長すぎます。"));
       const binary=atob(code.slice(4).replace(/-/g,"+").replace(/_/g,"/"));
       const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,ch=>ch.charCodeAt(0))));
       const validMenu=m=>m && typeof m.name==="string" && m.name.trim() && m.name.length<=60 && typeof m.description==="string" && m.description.length<=240 && Number.isInteger(m.interval) && m.interval>=1 && m.interval<=3600 && Number.isInteger(m.count) && m.count>=1 && m.count<=999;
-      if(data.version!==1) throw new Error("対応していない共有コードです。");
+      if(data.version!==1) throw new Error(tr("対応していない共有コードです。"));
       if(data.type==="menu" && validMenu(data.menu)) setImportPreview({type:"menu",menu:data.menu});
       else if(data.type==="deck" && typeof data.name==="string" && data.name.trim() && data.name.length<=60 && Array.isArray(data.menus) && data.menus.length>0 && data.menus.length<=100 && data.menus.every(validMenu)) setImportPreview({type:"deck",name:data.name,menus:data.menus});
-      else throw new Error("共有データの内容が正しくありません。");
+      else throw new Error(tr("共有データの内容が正しくありません。"));
       setImportError("");
-    } catch(e) { setImportPreview(null); setImportError(e.message || "共有コードを読み込めませんでした。"); }
+    } catch(e) { setImportPreview(null); setImportError(e.message || tr("共有コードを読み込めませんでした。")); }
   };
   const importSharedData = () => {
     if(!importPreview) return;
     if(importPreview.type==="menu") {
       setMenus(current=>[...current,{...importPreview.menu,id:makeId()}]);
-      showNotice("共有メニューを追加しました");
+      showNotice(tr("共有メニューを追加しました"));
     } else {
       const added=importPreview.menus.map(m=>({...m,id:makeId()}));
       setMenus(current=>[...current,...added]);
       setDecks(current=>[...current,{id:makeId(),name:importPreview.name,menuIds:added.map(m=>m.id)}]);
-      showNotice("共有デッキとメニューを追加しました");
+      showNotice(tr("共有デッキとメニューを追加しました"));
     }
     setImportPreview(null); setImportText(""); setActiveTab("decks");
   };
   const copyShareCode = async () => {
-    try { await navigator.clipboard.writeText(shareCode); showNotice("共有コードをコピーしました"); }
-    catch { showNotice("コード欄を選択してコピーしてください"); }
+    try { await navigator.clipboard.writeText(shareCode); showNotice(tr("共有コードをコピーしました")); }
+    catch { showNotice(tr("コード欄を選択してコピーしてください")); }
   };
 
   const deckSeconds = (deck) => deck.menuIds.reduce((sum, id) => {
@@ -349,21 +369,21 @@ function App() {
           <span className="brand-mark">S</span>
           <span>stretch<span className="brand-light">guide</span></span>
         </a>
-        <span className="topbar-note">音声で、心地よく続ける。</span>
+        <span className="topbar-note">{tr("音声で、心地よく続ける。")}</span>
       </header>
 
       <main className="main-content">
         <section className="welcome">
           <div className="eyebrow">YOUR DAILY MOVEMENT</div>
-          <h1>今日の身体に、<br className="mobile-break" />ちょうどいいストレッチ。</h1>
-          <p>メニューを組み合わせて、自分だけのストレッチ時間をつくりましょう。</p>
+          <h1>{tr("今日の身体に、")}<br className="mobile-break" />{tr("ちょうどいいストレッチ。")}</h1>
+          <p>{tr("メニューを組み合わせて、自分だけのストレッチ時間をつくりましょう。")}</p>
         </section>
 
-        <nav className="tabs" aria-label="メインメニュー">
-          <button className={activeTab === "decks" ? "tab active" : "tab"} onClick={() => { setActiveTab("decks"); setDeckDraft(null); setMenuDraft(null); }}>▦ デッキ</button>
-          <button className={activeTab === "menus" ? "tab active" : "tab"} onClick={() => { setActiveTab("menus"); setDeckDraft(null); setMenuDraft(null); }}>☷ マイメニュー</button>
-          <button className={activeTab === "templates" ? "tab active" : "tab"} onClick={() => { setActiveTab("templates"); setDeckDraft(null); setMenuDraft(null); }}>✳ テンプレート</button>
-          <button className={activeTab === "settings" ? "tab active" : "tab"} onClick={() => { setActiveTab("settings"); setDeckDraft(null); setMenuDraft(null); }}>⚙ 設定</button><button className={activeTab === "share" ? "tab active" : "tab"} onClick={() => { setActiveTab("share"); setDeckDraft(null); setMenuDraft(null); }}>⇄ 共有</button>
+        <nav className="tabs" aria-label={tr("メインメニュー")}>
+          <button className={activeTab === "decks" ? "tab active" : "tab"} onClick={() => { setActiveTab("decks"); setDeckDraft(null); setMenuDraft(null); }}>{tr("▦ デッキ")}</button>
+          <button className={activeTab === "menus" ? "tab active" : "tab"} onClick={() => { setActiveTab("menus"); setDeckDraft(null); setMenuDraft(null); }}>{tr("☷ マイメニュー")}</button>
+          <button className={activeTab === "templates" ? "tab active" : "tab"} onClick={() => { setActiveTab("templates"); setDeckDraft(null); setMenuDraft(null); }}>{tr("✳ テンプレート")}</button>
+          <button className={activeTab === "settings" ? "tab active" : "tab"} onClick={() => { setActiveTab("settings"); setDeckDraft(null); setMenuDraft(null); }}>{tr("⚙ 設定")}</button><button className={activeTab === "share" ? "tab active" : "tab"} onClick={() => { setActiveTab("share"); setDeckDraft(null); setMenuDraft(null); }}>{tr("⇄ 共有")}</button>
         </nav>
 
         {notice && <div className="notice" role="status">{notice}</div>}
@@ -371,21 +391,21 @@ function App() {
 
         {playback && currentMenu && currentDeck && (
           <section className="playback-panel">
-            <button className="text-button playback-exit" onClick={finishPlayback}>← デッキ一覧へ戻る</button>
+            <button className="text-button playback-exit" onClick={finishPlayback}>{tr("← デッキ一覧へ戻る")}</button>
             <div className="eyebrow">NOW STRETCHING · {currentDeck.name}</div>
             <div className="playback-progress"><span style={{ width: (((playback.menuIndex + (playback.rep - 1) / currentMenu.count) / currentDeck.menuIds.length) * 100) + "%" }} /></div>
             <div className="playback-count">{playback.menuIndex + 1} / {currentDeck.menuIds.length} メニュー</div>
             <h2>{currentMenu.name}</h2>
-            <p className="playback-description">{currentMenu.description || "呼吸を止めず、無理のない範囲で行いましょう。"}</p>
-            <div className="timer-number">{playback.finished ? "完了！" : playback.remaining}</div>
-            <div className="timer-caption">{playback.finished ? "すべてのメニューが終了しました" : "次のカウントまで（秒）"}</div>
-            <div className="rep-indicator">回数　<strong>{Math.min(playback.rep, currentMenu.count)}</strong> / {currentMenu.count}</div>
-            {playback.finished ? <button className="primary-button playback-main-button" onClick={finishPlayback}>終了する</button> : <div className="playback-controls">
-              <button className="secondary-button" onClick={() => movePlayback(-1)} disabled={playback.menuIndex === 0}>前へ</button>
-              <button className="primary-button playback-main-button" onClick={() => setPlayback((p) => ({ ...p, playing: !p.playing }))}>{playback.playing ? "一時停止" : "再開"}</button>
-              <button className="secondary-button" onClick={() => movePlayback(1)} disabled={playback.menuIndex >= currentDeck.menuIds.length - 1}>次へ</button>
+            <p className="playback-description">{currentMenu.description || tr("呼吸を止めず、無理のない範囲で行いましょう。")}</p>
+            <div className="timer-number">{playback.finished ? tr("完了！") : playback.remaining}</div>
+            <div className="timer-caption">{playback.finished ? tr("すべてのメニューが終了しました") : tr("次のカウントまで（秒）")}</div>
+            <div className="rep-indicator">{tr("回数　")}<strong>{Math.min(playback.rep, currentMenu.count)}</strong> / {currentMenu.count}</div>
+            {playback.finished ? <button className="primary-button playback-main-button" onClick={finishPlayback}>{tr("終了する")}</button> : <div className="playback-controls">
+              <button className="secondary-button" onClick={() => movePlayback(-1)} disabled={playback.menuIndex === 0}>{tr("前へ")}</button>
+              <button className="primary-button playback-main-button" onClick={() => setPlayback((p) => ({ ...p, playing: !p.playing }))}>{playback.playing ? tr("一時停止") : tr("再開")}</button>
+              <button className="secondary-button" onClick={() => movePlayback(1)} disabled={playback.menuIndex >= currentDeck.menuIds.length - 1}>{tr("次へ")}</button>
             </div>}
-            {!playback.finished && <button className="text-button skip-button" onClick={() => { if (playback.menuIndex >= currentDeck.menuIds.length - 1) finishPlayback(); else movePlayback(1); }}>このメニューをスキップ</button>}
+            {!playback.finished && <button className="text-button skip-button" onClick={() => { if (playback.menuIndex >= currentDeck.menuIds.length - 1) finishPlayback(); else movePlayback(1); }}>{tr("このメニューをスキップ")}</button>}
           </section>
         )}
 
@@ -393,38 +413,38 @@ function App() {
           <section className="section">
             {deckDraft ? (
               <form className="editor-panel" onSubmit={saveDeck}>
-                <div className="section-heading"><div><div className="eyebrow">DECK EDITOR</div><h2>{deckDraft.id ? "デッキを編集" : "新しいデッキ"}</h2></div></div>
-                <label className="field-label">デッキ名<input autoFocus required maxLength="60" value={deckDraft.name} onChange={(e) => setDeckDraft({ ...deckDraft, name: e.target.value })} placeholder="例：朝の全身ストレッチ" /></label>
-                <label className="field-label">メニューを追加</label>
-                {menus.length === 0 ? <p className="muted">先にメニューを登録してください。</p> : <div className="menu-picker">{menus.map((menu) => <button type="button" key={menu.id} className="picker-option" onClick={() => setDeckDraft({ ...deckDraft, menuIds: [...deckDraft.menuIds, menu.id] })}>＋ {menu.name}</button>)}</div>}
-                <div className="field-label">デッキの順番</div>
-                {deckDraft.menuIds.length === 0 ? <p className="muted">まだメニューがありません。</p> : <ol className="ordered-list">{deckDraft.menuIds.map((id, index) => {
+                <div className="section-heading"><div><div className="eyebrow">DECK EDITOR</div><h2>{deckDraft.id ? tr("デッキを編集") : tr("新しいデッキ")}</h2></div></div>
+                <label className="field-label">{tr("デッキ名")}<input autoFocus required maxLength="60" value={deckDraft.name} onChange={(e) => setDeckDraft({ ...deckDraft, name: e.target.value })} placeholder={tr("例：朝の全身ストレッチ")} /></label>
+                <label className="field-label">{tr("メニューを追加")}</label>
+                {menus.length === 0 ? <p className="muted">{tr("先にメニューを登録してください。")}</p> : <div className="menu-picker">{menus.map((menu) => <button type="button" key={menu.id} className="picker-option" onClick={() => setDeckDraft({ ...deckDraft, menuIds: [...deckDraft.menuIds, menu.id] })}>＋ {menu.name}</button>)}</div>}
+                <div className="field-label">{tr("デッキの順番")}</div>
+                {deckDraft.menuIds.length === 0 ? <p className="muted">{tr("まだメニューがありません。")}</p> : <ol className="ordered-list">{deckDraft.menuIds.map((id, index) => {
                   const menu = menuMap.get(id);
-                  return <li key={`${id}-${index}`}><span>{menu?.name ?? "削除されたメニュー"}</span><span className="order-actions"><button type="button" disabled={index === 0} onClick={() => { const next = [...deckDraft.menuIds]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; setDeckDraft({ ...deckDraft, menuIds: next }); }}>↑</button><button type="button" disabled={index === deckDraft.menuIds.length - 1} onClick={() => { const next = [...deckDraft.menuIds]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; setDeckDraft({ ...deckDraft, menuIds: next }); }}>↓</button><button type="button" className="remove-button" onClick={() => setDeckDraft({ ...deckDraft, menuIds: deckDraft.menuIds.filter((_, i) => i !== index) })}>削除</button></span></li>;
+                  return <li key={`${id}-${index}`}><span>{menu?.name ?? tr("削除されたメニュー")}</span><span className="order-actions"><button type="button" disabled={index === 0} onClick={() => { const next = [...deckDraft.menuIds]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; setDeckDraft({ ...deckDraft, menuIds: next }); }}>↑</button><button type="button" disabled={index === deckDraft.menuIds.length - 1} onClick={() => { const next = [...deckDraft.menuIds]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; setDeckDraft({ ...deckDraft, menuIds: next }); }}>↓</button><button type="button" className="remove-button" onClick={() => setDeckDraft({ ...deckDraft, menuIds: deckDraft.menuIds.filter((_, i) => i !== index) })}>{tr("削除")}</button></span></li>;
                 })}</ol>}
-                <div className="editor-actions"><button type="button" className="secondary-button" onClick={() => setDeckDraft(null)}>キャンセル</button><button className="primary-button" type="submit">保存する</button></div>
+                <div className="editor-actions"><button type="button" className="secondary-button" onClick={() => setDeckDraft(null)}>{tr("キャンセル")}</button><button className="primary-button" type="submit">{tr("保存する")}</button></div>
               </form>
             ) : <>
-              <div className="section-heading"><div><div className="eyebrow">MY PROGRAMS</div><h2>マイデッキ</h2></div><button className="primary-button" onClick={() => setDeckDraft({ name: "", menuIds: [] })}>＋ デッキを作成</button></div>
-              {decks.length === 0 ? <div className="empty-state"><div className="empty-icon">✳</div><h2>最初のデッキを作りましょう</h2><p>登録したストレッチメニューを好きな順番に並べて、オリジナルのデッキを作れます。</p><button className="primary-button" onClick={() => setActiveTab("menus")}>先にメニューを登録する</button></div> :
-                <div className="deck-grid">{decks.map((deck) => <article className="deck-card" key={deck.id}><div className="deck-art"><span className="art-orbit orbit-one" /><span className="art-orbit orbit-two" /><span className="art-leaf">✳</span></div><div className="deck-card-body"><div className="deck-meta"><span>{deck.menuIds.length} メニュー</span><span className="meta-dot">·</span><span>約 {formatDuration(deckSeconds(deck))}</span></div><h3>{deck.name}</h3><div className="deck-preview">{deck.menuIds.map((id, i) => <span key={i}>{menuMap.get(id)?.name ?? "（未登録）"}</span>)}</div><div className="card-actions"><button className="primary-button" onClick={() => beginDeck(deck)} disabled={!deck.menuIds.length}>▶ 再生</button><button className="secondary-button" onClick={() => setDeckDraft({ ...deck, menuIds: [...deck.menuIds] })}>編集</button><button className="secondary-button" onClick={() => duplicateDeck(deck)}>複製</button><button className="secondary-button" onClick={() => createDeckShare(deck)}>共有</button><button className="text-button danger" onClick={() => deleteDeck(deck.id)}>削除</button></div></div></article>)}</div>}
+              <div className="section-heading"><div><div className="eyebrow">MY PROGRAMS</div><h2>{tr("マイデッキ")}</h2></div><button className="primary-button" onClick={() => setDeckDraft({ name: "", menuIds: [] })}>{tr("＋ デッキを作成")}</button></div>
+              {decks.length === 0 ? <div className="empty-state"><div className="empty-icon">✳</div><h2>{tr("最初のデッキを作りましょう")}</h2><p>{tr("登録したストレッチメニューを好きな順番に並べて、オリジナルのデッキを作れます。")}</p><button className="primary-button" onClick={() => setActiveTab("menus")}>{tr("先にメニューを登録する")}</button></div> :
+                <div className="deck-grid">{decks.map((deck) => <article className="deck-card" key={deck.id}><div className="deck-art"><span className="art-orbit orbit-one" /><span className="art-orbit orbit-two" /><span className="art-leaf">✳</span></div><div className="deck-card-body"><div className="deck-meta"><span>{deck.menuIds.length} メニュー</span><span className="meta-dot">·</span><span>約 {formatDuration(deckSeconds(deck))}</span></div><h3>{deck.name}</h3><div className="deck-preview">{deck.menuIds.map((id, i) => <span key={i}>{menuMap.get(id)?.name ?? tr("（未登録）")}</span>)}</div><div className="card-actions"><button className="primary-button" onClick={() => beginDeck(deck)} disabled={!deck.menuIds.length}>{tr("▶ 再生")}</button><button className="secondary-button" onClick={() => setDeckDraft({ ...deck, menuIds: [...deck.menuIds] })}>{tr("編集")}</button><button className="secondary-button" onClick={() => duplicateDeck(deck)}>{tr("複製")}</button><button className="secondary-button" onClick={() => createDeckShare(deck)}>{tr("共有")}</button><button className="text-button danger" onClick={() => deleteDeck(deck.id)}>{tr("削除")}</button></div></div></article>)}</div>}
             </>}
           </section>
         )}
 
         {!playback && activeTab === "menus" && (
           <section className="section">
-            {menuDraft ? <form className="editor-panel" onSubmit={saveMenu}><div className="section-heading"><div><div className="eyebrow">MENU EDITOR</div><h2>{menuDraft.id ? "メニューを編集" : "新しいメニュー"}</h2></div></div>
-              <label className="field-label">メニュー名<input autoFocus required maxLength="60" value={menuDraft.name} onChange={(e) => setMenuDraft({ ...menuDraft, name: e.target.value })} placeholder="例：もも裏のストレッチ" /></label>
-              <label className="field-label">説明<textarea rows="3" maxLength="240" value={menuDraft.description} onChange={(e) => setMenuDraft({ ...menuDraft, description: e.target.value })} placeholder="動き方や姿勢のポイントなど" /></label>
-              <div className="number-fields"><label className="field-label">設定方法<select value={menuDraft.mode || "interval"} onChange={(e) => setMenuDraft({ ...menuDraft, mode: e.target.value })}><option value="interval">間隔から決める</option><option value="duration">目安時間から決める</option></select></label><label className="field-label">回数<input type="number" min="1" max="999" required value={menuDraft.count} onChange={(e) => setMenuDraft({ ...menuDraft, count: e.target.value })} /></label></div>
-              {(!menuDraft.mode || menuDraft.mode === "interval") ? <label className="field-label">間隔（秒）<input type="number" min="1" max="3600" required value={menuDraft.interval} onChange={(e) => setMenuDraft({ ...menuDraft, interval: e.target.value })} /></label> : <label className="field-label">目安時間（秒）<input type="number" min="1" max="360000" required value={menuDraft.duration ?? ((Number(menuDraft.interval) || 1) * (Number(menuDraft.count) || 1))} onChange={(e) => setMenuDraft({ ...menuDraft, duration: e.target.value })} /><span className="field-help">回数で割った間隔：約 {Math.max(1, Math.round((Number(menuDraft.duration ?? ((Number(menuDraft.interval) || 1) * (Number(menuDraft.count) || 1))) || 1) / Math.max(1, Number(menuDraft.count) || 1)))} 秒</span></label>}
+            {menuDraft ? <form className="editor-panel" onSubmit={saveMenu}><div className="section-heading"><div><div className="eyebrow">MENU EDITOR</div><h2>{menuDraft.id ? tr("メニューを編集") : tr("新しいメニュー")}</h2></div></div>
+              <label className="field-label">{tr("メニュー名")}<input autoFocus required maxLength="60" value={menuDraft.name} onChange={(e) => setMenuDraft({ ...menuDraft, name: e.target.value })} placeholder={tr("例：もも裏のストレッチ")} /></label>
+              <label className="field-label">{tr("説明")}<textarea rows="3" maxLength="240" value={menuDraft.description} onChange={(e) => setMenuDraft({ ...menuDraft, description: e.target.value })} placeholder={tr("動き方や姿勢のポイントなど")} /></label>
+              <div className="number-fields"><label className="field-label">{tr("設定方法")}<select value={menuDraft.mode || "interval"} onChange={(e) => setMenuDraft({ ...menuDraft, mode: e.target.value })}><option value="interval">{tr("間隔から決める")}</option><option value="duration">{tr("目安時間から決める")}</option></select></label><label className="field-label">{tr("回数")}<input type="number" min="1" max="999" required value={menuDraft.count} onChange={(e) => setMenuDraft({ ...menuDraft, count: e.target.value })} /></label></div>
+              {(!menuDraft.mode || menuDraft.mode === "interval") ? <label className="field-label">{tr("間隔（秒）")}<input type="number" min="1" max="3600" required value={menuDraft.interval} onChange={(e) => setMenuDraft({ ...menuDraft, interval: e.target.value })} /></label> : <label className="field-label">{tr("目安時間（秒）")}<input type="number" min="1" max="360000" required value={menuDraft.duration ?? ((Number(menuDraft.interval) || 1) * (Number(menuDraft.count) || 1))} onChange={(e) => setMenuDraft({ ...menuDraft, duration: e.target.value })} /><span className="field-help">回数で割った間隔：約 {Math.max(1, Math.round((Number(menuDraft.duration ?? ((Number(menuDraft.interval) || 1) * (Number(menuDraft.count) || 1))) || 1) / Math.max(1, Number(menuDraft.count) || 1)))} 秒</span></label>}
               <p className="duration-hint">目安時間：{formatDuration((menuDraft.mode === "duration" ? Math.max(1, Math.round((Number(menuDraft.duration) || 1) / Math.max(1, Number(menuDraft.count) || 1))) : (Number(menuDraft.interval) || 0)) * (Number(menuDraft.count) || 0))}</p>
-              <div className="editor-actions"><button type="button" className="secondary-button" onClick={() => setMenuDraft(null)}>キャンセル</button><button className="primary-button" type="submit">保存する</button></div>
+              <div className="editor-actions"><button type="button" className="secondary-button" onClick={() => setMenuDraft(null)}>{tr("キャンセル")}</button><button className="primary-button" type="submit">{tr("保存する")}</button></div>
             </form> : <>
-              <div className="section-heading"><div><div className="eyebrow">MENU LIBRARY</div><h2>メニュー管理</h2></div><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2, mode: "interval" })}>＋ メニューを追加</button></div>
-              {menus.length === 0 ? <div className="empty-state"><div className="empty-icon">☷</div><h2>メニューを登録しましょう</h2><p>ストレッチだけでなく、休憩や水分補給もメニューとして登録できます。</p><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2, mode: "interval" })}>最初のメニューを作る</button></div> :
-                <div className="menu-list">{menus.map((menu) => <article className="menu-row" key={menu.id}><div className="menu-row-main"><h3>{menu.name}</h3><p>{menu.description || "説明はありません"}</p><div className="deck-meta"><span>{menu.interval} 秒間隔</span><span className="meta-dot">·</span><span>{menu.count} 回</span><span className="meta-dot">·</span><strong>{formatDuration(menu.interval * menu.count)}</strong></div></div><div className="card-actions"><button className="secondary-button" onClick={() => setMenuDraft({ ...menu })}>編集</button><button className="secondary-button" onClick={() => createMenuShare(menu)}>共有</button><button className="text-button danger" onClick={() => deleteMenu(menu.id)}>削除</button></div></article>)}</div>}
+              <div className="section-heading"><div><div className="eyebrow">MENU LIBRARY</div><h2>{tr("メニュー管理")}</h2></div><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2, mode: "interval" })}>{tr("＋ メニューを追加")}</button></div>
+              {menus.length === 0 ? <div className="empty-state"><div className="empty-icon">☷</div><h2>{tr("メニューを登録しましょう")}</h2><p>{tr("ストレッチだけでなく、休憩や水分補給もメニューとして登録できます。")}</p><button className="primary-button" onClick={() => setMenuDraft({ name: "", description: "", interval: 30, count: 2, mode: "interval" })}>{tr("最初のメニューを作る")}</button></div> :
+                <div className="menu-list">{menus.map((menu) => <article className="menu-row" key={menu.id}><div className="menu-row-main"><h3>{menu.name}</h3><p>{menu.description || tr("説明はありません")}</p><div className="deck-meta"><span>{menu.interval} 秒間隔</span><span className="meta-dot">·</span><span>{menu.count} 回</span><span className="meta-dot">·</span><strong>{formatDuration(menu.interval * menu.count)}</strong></div></div><div className="card-actions"><button className="secondary-button" onClick={() => setMenuDraft({ ...menu })}>{tr("編集")}</button><button className="secondary-button" onClick={() => createMenuShare(menu)}>{tr("共有")}</button><button className="text-button danger" onClick={() => deleteMenu(menu.id)}>{tr("削除")}</button></div></article>)}</div>}
             </>}
           </section>
         )}
@@ -432,10 +452,10 @@ function App() {
 
         {!playback && activeTab === "templates" && (
           <section className="section">
-            <div className="section-heading"><div><div className="eyebrow">STARTER LIBRARY</div><h2>テンプレートメニュー</h2><p className="muted">気になる運動の＋を押すと、マイメニューに追加されます。</p></div></div>
+            <div className="section-heading"><div><div className="eyebrow">STARTER LIBRARY</div><h2>{tr("テンプレートメニュー")}</h2><p className="muted">{tr("気になる運動の＋を押すと、マイメニューに追加されます。")}</p></div></div>
             <div className="template-list">{templates.map(([name, description, interval, count], index) => {
               const exists = menus.some((m) => m.name === name);
-              return <article className="template-row" key={name}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval}秒 × {count}回 · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={name + "を追加"} onClick={() => { setMenus((current) => [...current, { id: makeId(), name, description, interval, count }]); showNotice(name + "をマイメニューに追加しました"); }}>＋</button></article>;
+              return <article className="template-row" key={name}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval}秒 × {count}回 · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={name + tr("を追加")} onClick={() => { setMenus((current) => [...current, { id: makeId(), name, description, interval, count }]); showNotice(name + "をマイメニューに追加しました"); }}>＋</button></article>;
             })}</div>
           </section>
         )}
@@ -443,25 +463,25 @@ function App() {
 
         {!playback && activeTab === "share" && (
           <section className="section">
-            <div className="section-heading"><div><div className="eyebrow">SHARE & IMPORT</div><h2>共有コード</h2><p className="muted">文字列をコピーするだけで、メニューやデッキを受け渡せます。</p></div></div>
+            <div className="section-heading"><div><div className="eyebrow">SHARE & IMPORT</div><h2>{tr("共有コード")}</h2><p className="muted">{tr("文字列をコピーするだけで、メニューやデッキを受け渡せます。")}</p></div></div>
             <div className="editor-panel share-panel">
-              <h3>共有コードを作る</h3><p className="muted">デッキ一覧またはマイメニューの「共有」からコードを作成できます。</p>
-              {shareCode && <><label className="field-label">共有コード<textarea readOnly rows="5" value={shareCode} onFocus={e=>e.target.select()} /></label><button className="primary-button" onClick={copyShareCode}>コードをコピー</button></>}
+              <h3>{tr("共有コードを作る")}</h3><p className="muted">{tr("デッキ一覧またはマイメニューの「共有」からコードを作成できます。")}</p>
+              {shareCode && <><label className="field-label">共有コード<textarea readOnly rows="5" value={shareCode} onFocus={e=>e.target.select()} /></label><button className="primary-button" onClick={copyShareCode}>{tr("コードをコピー")}</button></>}
               <div className="share-divider" />
-              <h3>共有コードを読み込む</h3><p className="muted">受け取ったコードを貼り付けて内容を確認してください。</p>
-              <label className="field-label">共有コード<textarea rows="5" value={importText} onChange={e=>{setImportText(e.target.value);setImportPreview(null);setImportError("");}} placeholder="SG1- から始まる共有コードを貼り付け" /></label>
-              <button className="primary-button" onClick={parseShareCode} disabled={!importText.trim()}>内容を確認する</button>
+              <h3>{tr("共有コードを読み込む")}</h3><p className="muted">{tr("受け取ったコードを貼り付けて内容を確認してください。")}</p>
+              <label className="field-label">共有コード<textarea rows="5" value={importText} onChange={e=>{setImportText(e.target.value);setImportPreview(null);setImportError("");}} placeholder={tr("SG1- から始まる共有コードを貼り付け")} /></label>
+              <button className="primary-button" onClick={parseShareCode} disabled={!importText.trim()}>{tr("内容を確認する")}</button>
               {importError && <p className="share-error" role="alert">{importError}</p>}
               {importPreview && <div className="share-preview"><div className="eyebrow">IMPORT PREVIEW</div>
-                <h3>{importPreview.type==="menu"?"メニュー":"デッキ"}：{importPreview.type==="menu"?importPreview.menu.name:importPreview.name}</h3>
-                {importPreview.type==="menu" ? <p>{importPreview.menu.description || "説明なし"}<br />{importPreview.menu.interval}秒 × {importPreview.menu.count}回（{formatDuration(importPreview.menu.interval*importPreview.menu.count)}）</p> : <><p>{importPreview.menus.length}メニュー · 約{formatDuration(importPreview.menus.reduce((s,m)=>s+m.interval*m.count,0))}</p><ul>{importPreview.menus.map((m,i)=><li key={i}>{m.name}（{formatDuration(m.interval*m.count)}）</li>)}</ul></>}
-                <p className="muted">既存の項目は上書きせず、新しい項目として追加します。</p><button className="primary-button" onClick={importSharedData}>この内容を追加する</button>
+                <h3>{importPreview.type==="menu"?tr("メニュー"):tr("デッキ")}：{importPreview.type==="menu"?importPreview.menu.name:importPreview.name}</h3>
+                {importPreview.type==="menu" ? <p>{importPreview.menu.description || tr("説明なし")}<br />{importPreview.menu.interval}秒 × {importPreview.menu.count}回（{formatDuration(importPreview.menu.interval*importPreview.menu.count)}）</p> : <><p>{importPreview.menus.length}メニュー · 約{formatDuration(importPreview.menus.reduce((s,m)=>s+m.interval*m.count,0))}</p><ul>{importPreview.menus.map((m,i)=><li key={i}>{m.name}（{formatDuration(m.interval*m.count)}）</li>)}</ul></>}
+                <p className="muted">{tr("既存の項目は上書きせず、新しい項目として追加します。")}</p><button className="primary-button" onClick={importSharedData}>{tr("この内容を追加する")}</button>
               </div>}
             </div>
           </section>
         )}
 
-        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>設定</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">読み上げ速度 <strong>{Number(settings.speechRate).toFixed(1)} 倍</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">読み上げ音量 <strong>{Math.round((settings.speechVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.speechVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, speechVolume: Number(e.target.value) })} /></label><label className="field-label">1秒ごとのカウント音量（ピッ） <strong>{Math.round((settings.tickVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.tickVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, tickVolume: Number(e.target.value) })} /></label><label className="field-label">メニュー切り替え音量（ポーン） <strong>{Math.round((settings.transitionVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.transitionVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, transitionVolume: Number(e.target.value) })} /></label><p className="muted">設定はこの端末のブラウザに自動保存されます。</p></div></section>}
+        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>{tr("設定")}</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">{tr("表示言語")}<select value={settings.language || "auto"} onChange={(e) => setSettings({ ...settings, language: e.target.value })}><option value="auto">{tr("端末の言語に合わせる")}</option><option value="ja">{tr("日本語")}</option><option value="en">{tr("英語")}</option><option value="ko">한국어</option><option value="zh-CN">简体中文</option><option value="es">Español</option><option value="fr">Français</option></select></label><label className="field-label">{tr("読み上げ速度")} <strong>{Number(settings.speechRate).toFixed(1)} {tr("倍")}</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">{tr("読み上げ音量")} <strong>{Math.round((settings.speechVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.speechVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, speechVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("1秒ごとのカウント音量（ピッ）")} <strong>{Math.round((settings.tickVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.tickVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, tickVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("メニュー切り替え音量（ポーン）")} <strong>{Math.round((settings.transitionVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.transitionVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, transitionVolume: Number(e.target.value) })} /></label><p className="muted">{tr("設定はこの端末のブラウザに自動保存されます。")}</p></div></section>}
       </main>
       <footer className="footer">STRETCH GUIDE <span>·</span> MOVE AT YOUR OWN PACE</footer>
     </div>
