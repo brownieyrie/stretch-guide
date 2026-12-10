@@ -74,6 +74,74 @@ const detectLanguage = () => {
 };
 const localeForLanguage = (language) => ({ja:"ja-JP",en:"en-US",ko:"ko-KR","zh-CN":"zh-CN",es:"es-ES",fr:"fr-FR"}[language] || "en-US");
 
+const templateNames = {
+  en: ["Rest & deep breathing","Crunches","Leg raises","Plank","Side plank (right)","Side plank (left)","Squats","Wide squats","Lunges (right)","Lunges (left)","Calf raises","Push-ups","Knee push-ups","Bird dog","Glute bridges","Cat-cow","Child's pose","Downward-facing dog","Cobra pose","Warrior I","Warrior II","Triangle pose","Tree pose","Seated forward fold","Bound angle pose","Pigeon pose (right)","Pigeon pose (left)","Chest stretch","Shoulder rolls","Side neck stretch (right)","Side neck stretch (left)","Triceps stretch","Biceps stretch","Hamstring stretch (right)","Hamstring stretch (left)","Quadriceps stretch (right)","Quadriceps stretch (left)","Calf stretch (right)","Calf stretch (left)","Hip flexor stretch (right)","Hip flexor stretch (left)"],
+  ko: ["휴식 및 심호흡","크런치","레그 레이즈","플랭크","사이드 플랭크 (오른쪽)","사이드 플랭크 (왼쪽)","스쿼트","와이드 스쿼트","런지 (오른쪽)","런지 (왼쪽)","카프 레이즈","푸시업","무릎 푸시업","버드독","힙 브리지","캣카우","아기 자세","다운독","코브라 자세","전사 자세 I","전사 자세 II","삼각 자세","나무 자세","앉아서 전굴","나비 자세","비둘기 자세 (오른쪽)","비둘기 자세 (왼쪽)","가슴 스트레칭","어깨 돌리기","목 옆 스트레칭 (오른쪽)","목 옆 스트레칭 (왼쪽)","삼두근 스트레칭","이두근 스트레칭","햄스트링 스트레칭 (오른쪽)","햄스트링 스트레칭 (왼쪽)","허벅지 앞 스트레칭 (오른쪽)","허벅지 앞 스트레칭 (왼쪽)","종아리 스트레칭 (오른쪽)","종아리 스트레칭 (왼쪽)","고관절 굴곡근 스트레칭 (오른쪽)","고관절 굴곡근 스트레칭 (왼쪽)"],
+  "zh-CN": ["休息与深呼吸","卷腹","仰卧抬腿","平板支撑","侧平板支撑（右侧）","侧平板支撑（左侧）","深蹲","宽距深蹲","弓步（右侧）","弓步（左侧）","提踵","俯卧撑","跪姿俯卧撑","鸟狗式","臀桥","猫牛式","婴儿式","下犬式","眼镜蛇式","战士一式","战士二式","三角式","树式","坐姿前屈","束角式","鸽子式（右侧）","鸽子式（左侧）","胸部拉伸","绕肩","颈部侧向拉伸（右侧）","颈部侧向拉伸（左侧）","肱三头肌拉伸","肱二头肌拉伸","腘绳肌拉伸（右侧）","腘绳肌拉伸（左侧）","股四头肌拉伸（右侧）","股四头肌拉伸（左侧）","小腿拉伸（右侧）","小腿拉伸（左侧）","髋屈肌拉伸（右侧）","髋屈肌拉伸（左侧）"],
+  es: ["Descanso y respiración profunda","Abdominales (crunch)","Elevación de piernas","Plancha","Plancha lateral (derecha)","Plancha lateral (izquierda)","Sentadillas","Sentadillas sumo","Zancadas (derecha)","Zancadas (izquierda)","Elevación de talones","Flexiones","Flexiones con rodillas","Bird dog","Puente de glúteos","Gato-vaca","Postura del niño","Perro boca abajo","Postura de la cobra","Guerrero I","Guerrero II","Postura del triángulo","Postura del árbol","Flexión hacia delante sentado","Postura de mariposa","Postura de la paloma (derecha)","Postura de la paloma (izquierda)","Estiramiento de pecho","Rotaciones de hombros","Estiramiento lateral del cuello (derecha)","Estiramiento lateral del cuello (izquierda)","Estiramiento de tríceps","Estiramiento de bíceps","Estiramiento de isquiotibiales (derecha)","Estiramiento de isquiotibiales (izquierda)","Estiramiento de cuádriceps (derecha)","Estiramiento de cuádriceps (izquierda)","Estiramiento de pantorrilla (derecha)","Estiramiento de pantorrilla (izquierda)","Estiramiento de flexores de cadera (derecha)","Estiramiento de flexores de cadera (izquierda)"],
+  fr: ["Repos et respiration profonde","Crunchs","Relevés de jambes","Gainage","Gainage latéral (droite)","Gainage latéral (gauche)","Squats","Squats larges","Fentes (droite)","Fentes (gauche)","Extensions des mollets","Pompes","Pompes sur les genoux","Bird dog","Pont fessier","Chat-vache","Posture de l’enfant","Chien tête en bas","Posture du cobra","Guerrier I","Guerrier II","Posture du triangle","Posture de l’arbre","Flexion avant assise","Posture du papillon","Posture du pigeon (droite)","Posture du pigeon (gauche)","Étirement de la poitrine","Rotations des épaules","Étirement latéral du cou (droite)","Étirement latéral du cou (gauche)","Étirement des triceps","Étirement des biceps","Étirement des ischio-jambiers (droite)","Étirement des ischio-jambiers (gauche)","Étirement des quadriceps (droite)","Étirement des quadriceps (gauche)","Étirement des mollets (droite)","Étirement des mollets (gauche)","Étirement des fléchisseurs de hanche (droite)","Étirement des fléchisseurs de hanche (gauche)"]
+};
+const templateDescriptionGroups = {
+  en: [
+    "Relax in a comfortable position. Inhale through your nose for 5 seconds and exhale slowly for 5 seconds. Repeat 3 times and drink some water.",
+    "Move with control and coordinate your breathing with each part of the movement. Keep your core engaged and avoid arching your lower back.",
+    "Hold a straight, stable position. Keep breathing slowly and evenly; do not hold your breath or let your hips sag.",
+    "Move slowly through the movement, coordinating your breath with each direction. Keep your knees aligned with your toes and avoid using momentum.",
+    "Move gently between rounding and extending your spine, following your breath. Avoid forcing your back or neck.",
+    "Settle into the pose without forcing the stretch. Keep your spine comfortable and breathe in for 5 seconds, then out for 5 seconds.",
+    "Keep your shoulders relaxed and make slow, controlled circles. Breathe naturally and avoid straining your neck.",
+    "Ease into the stretch on the indicated side. Keep the position comfortable and breathe in for 5 seconds, then slowly out for 5 seconds."
+  ],
+  ko: [
+    "편안한 자세로 힘을 빼세요. 코로 5초간 숨을 들이마시고 5초간 천천히 내쉽니다. 3회 반복한 뒤 물을 마시세요.",
+    "동작을 천천히 조절하고 움직임에 맞춰 호흡하세요. 코어에 힘을 주고 허리가 과하게 꺾이지 않도록 합니다.",
+    "몸을 곧고 안정적으로 유지하세요. 천천히 고르게 호흡하고 숨을 참거나 엉덩이가 처지지 않도록 합니다.",
+    "반동을 쓰지 말고 천천히 움직이세요. 무릎은 발끝 방향과 맞추고 동작마다 호흡을 조절합니다.",
+    "호흡에 맞춰 등을 부드럽게 둥글게 말았다가 펴세요. 허리와 목을 무리하게 움직이지 마세요.",
+    "무리하지 않는 범위에서 자세를 유지하세요. 5초간 들이마시고 5초간 천천히 내쉬는 호흡을 이어갑니다.",
+    "어깨의 힘을 빼고 천천히 크게 돌리세요. 자연스럽게 호흡하고 목에 무리가 가지 않도록 합니다.",
+    "표시된 방향의 근육을 편안하게 늘리세요. 자세를 유지하며 5초간 들이마시고 5초간 천천히 내쉽니다."
+  ],
+  "zh-CN": [
+    "以舒适的姿势放松身体。用鼻子吸气5秒，再缓慢呼气5秒。重复3次，并适当补充水分。",
+    "有控制地完成动作，并配合动作节奏呼吸。收紧核心，避免腰部过度反弓。",
+    "保持身体平直稳定，缓慢均匀地呼吸。不要屏住呼吸，也不要让臀部下沉。",
+    "缓慢完成动作，不要借助惯性。膝盖方向与脚尖保持一致，并配合动作调整呼吸。",
+    "跟随呼吸轻柔地弓起和伸展背部，不要勉强活动腰部或颈部。",
+    "在舒适范围内保持姿势，不要强行拉伸。吸气5秒，再缓慢呼气5秒。",
+    "放松肩部，缓慢而平稳地转动。自然呼吸，避免颈部紧张。",
+    "轻柔地拉伸指定一侧。保持舒适姿势，吸气5秒，再缓慢呼气5秒。"
+  ],
+  es: [
+    "Relaja el cuerpo en una postura cómoda. Inhala por la nariz durante 5 segundos y exhala lentamente durante 5. Repite 3 veces y bebe agua.",
+    "Realiza el movimiento de forma controlada y coordina la respiración. Activa el abdomen y evita arquear demasiado la zona lumbar.",
+    "Mantén el cuerpo recto y estable. Respira lenta y regularmente; no contengas la respiración ni dejes caer las caderas.",
+    "Muévete despacio y sin impulso. Mantén las rodillas alineadas con los pies y acompaña cada fase con la respiración.",
+    "Redondea y extiende suavemente la espalda al ritmo de la respiración. No fuerces el cuello ni la zona lumbar.",
+    "Mantén la postura sin forzar el estiramiento. Inhala durante 5 segundos y exhala lentamente durante otros 5.",
+    "Relaja los hombros y haz círculos lentos y controlados. Respira con naturalidad y no fuerces el cuello.",
+    "Estira suavemente el lado indicado. Mantén una postura cómoda, inhala 5 segundos y exhala lentamente otros 5."
+  ],
+  fr: [
+    "Détendez-vous dans une position confortable. Inspirez par le nez pendant 5 secondes, puis expirez lentement pendant 5 secondes. Répétez 3 fois et hydratez-vous.",
+    "Effectuez le mouvement avec contrôle et coordonnez votre respiration. Contractez le centre du corps sans cambrer excessivement le bas du dos.",
+    "Gardez le corps droit et stable. Respirez lentement et régulièrement, sans bloquer votre souffle ni laisser tomber les hanches.",
+    "Bougez lentement, sans élan. Gardez les genoux dans l’axe des pieds et accompagnez chaque phase avec la respiration.",
+    "Arrondissez puis étirez doucement le dos au rythme de la respiration. Ne forcez ni le dos ni la nuque.",
+    "Tenez la posture sans forcer l’étirement. Inspirez pendant 5 secondes, puis expirez lentement pendant 5 secondes.",
+    "Relâchez les épaules et effectuez des rotations lentes et contrôlées. Respirez naturellement sans tendre la nuque.",
+    "Étirez doucement le côté indiqué. Gardez une position confortable, inspirez 5 secondes puis expirez lentement 5 secondes."
+  ]
+};
+const getLocalizedTemplate = (template, index, language) => {
+  if (language === "ja") return { name: template[0], description: template[1] };
+  const groups = index === 0 ? 0 : index >= 1 && index <= 2 ? 1 : index >= 3 && index <= 5 ? 2 : index >= 6 && index <= 14 ? 3 : index === 15 ? 4 : index >= 16 && index <= 27 ? 5 : index === 28 ? 6 : 7;
+  return {
+    name: templateNames[language]?.[index] ?? templateNames.en[index] ?? template[0],
+    description: templateDescriptionGroups[language]?.[groups] ?? templateDescriptionGroups.en[groups]
+  };
+};
+
 function App() {
   const [menus, setMenus] = useState(() => readStore("menus", starterMenus));
   const [decks, setDecks] = useState(() => readStore("decks", starterDecks));
@@ -445,9 +513,11 @@ function App() {
         {!playback && activeTab === "templates" && (
           <section className="section">
             <div className="section-heading"><div><div className="eyebrow">STARTER LIBRARY</div><h2>{tr("テンプレートメニュー")}</h2><p className="muted">{tr("気になる運動の＋を押すと、マイメニューに追加されます。")}</p></div></div>
-            <div className="template-list">{templates.map(([name, description, interval, count], index) => {
+            <div className="template-list">{templates.map((template, index) => {
+              const [sourceName, sourceDescription, interval, count] = template;
+              const { name, description } = getLocalizedTemplate(template, index, language);
               const exists = menus.some((m) => m.name === name);
-              return <article className="template-row" key={name}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval}秒 × {count}回 · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={name + tr("を追加")} onClick={() => { setMenus((current) => [...current, { id: makeId(), name, description, interval, count }]); showNotice(name + "をマイメニューに追加しました"); }}>＋</button></article>;
+              return <article className="template-row" key={sourceName}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval} {tr("秒")} × {count} {tr("回")} · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={name + tr("を追加")} onClick={() => { setMenus((current) => [...current, { id: makeId(), name, description, interval, count }]); showNotice(name + " " + tr("を追加しました")); }}>＋</button></article>;
             })}</div>
           </section>
         )}
