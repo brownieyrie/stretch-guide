@@ -133,6 +133,8 @@ const templateDescriptionGroups = {
     "Étirez doucement le côté indiqué. Gardez une position confortable, inspirez 5 secondes puis expirez lentement 5 secondes."
   ]
 };
+const templateUnits = { ja: ["秒","回"], en: ["sec","reps"], ko: ["초","회"], "zh-CN": ["秒","次"], es: ["s","reps"], fr: ["s","rép."] };
+const templateAddedMessages = { ja: "をマイメニューに追加しました", en: " added to My routines", ko: " 내 루틴에 추가됨", "zh-CN": "已添加到我的动作", es: " añadido a Mis ejercicios", fr: " ajouté à Mes exercices" };
 const getLocalizedTemplate = (template, index, language) => {
   if (language === "ja") return { name: template[0], description: template[1] };
   const groups = index === 0 ? 0 : index >= 1 && index <= 2 ? 1 : index >= 3 && index <= 5 ? 2 : index >= 6 && index <= 14 ? 3 : index === 15 ? 4 : index >= 16 && index <= 27 ? 5 : index === 28 ? 6 : 7;
@@ -517,7 +519,7 @@ function App() {
               const [sourceName, sourceDescription, interval, count] = template;
               const { name, description } = getLocalizedTemplate(template, index, language);
               const exists = menus.some((m) => m.name === name);
-              return <article className="template-row" key={sourceName}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval} {tr("秒")} × {count} {tr("回")} · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={name + tr("を追加")} onClick={() => { setMenus((current) => [...current, { id: makeId(), name, description, interval, count }]); showNotice(name + " " + tr("を追加しました")); }}>＋</button></article>;
+              return <article className="template-row" key={sourceName}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval} {templateUnits[language]?.[0] ?? "sec"} × {count} {templateUnits[language]?.[1] ?? "reps"} · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={(language === "ja" ? name + "を追加" : (language === "en" ? "Add " + name : name))} onClick={() => { setMenus((current) => [...current, { id: makeId(), name, description, interval, count }]); showNotice(name + (language === "ja" ? templateAddedMessages.ja : templateAddedMessages[language])); }}>＋</button></article>;
             })}</div>
           </section>
         )}
