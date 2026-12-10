@@ -518,8 +518,8 @@ function App() {
             <div className="template-list">{templates.map((template, index) => {
               const [sourceName, sourceDescription, interval, count] = template;
               const { name, description } = getLocalizedTemplate(template, index, language);
-              const exists = menus.some((m) => m.name === name);
-              return <article className="template-row" key={sourceName}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval} {templateUnits[language]?.[0] ?? "sec"} × {count} {templateUnits[language]?.[1] ?? "reps"} · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={(language === "ja" ? name + "を追加" : (language === "en" ? "Add " + name : name))} onClick={() => { setMenus((current) => [...current, { id: makeId(), name, description, interval, count }]); showNotice(name + (language === "ja" ? templateAddedMessages.ja : templateAddedMessages[language])); }}>＋</button></article>;
+              const exists = menus.some((m) => m.templateIndex === index || m.name === name || m.name === sourceName);
+              return <article className="template-row" key={sourceName}><div className="template-info"><h3>{name}</h3><p>{description}</p><span>{interval} {templateUnits[language]?.[0] ?? "sec"} × {count} {templateUnits[language]?.[1] ?? "reps"} · {formatDuration(interval * count)}</span></div><button className="template-add" disabled={exists} aria-label={(language === "ja" ? name + "を追加" : (language === "en" ? "Add " + name : name))} onClick={() => { setMenus((current) => [...current, { id: makeId(), templateIndex: index, name, description, interval, count }]); showNotice(name + (language === "ja" ? templateAddedMessages.ja : templateAddedMessages[language])); }}>＋</button></article>;
             })}</div>
           </section>
         )}
