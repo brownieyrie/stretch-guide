@@ -107,8 +107,6 @@ function App() {
 
 
   const language = settings.language === "auto" ? detectLanguage() : settings.language;
-  const tr = (value) => translations[language]?.[value] ?? translations.en[value] ?? value;
-  const language = settings.language === "auto" ? detectLanguage() : settings.language;
   const tr = (value) => language === "ja" ? value : (translations[language]?.[value] ?? translations.en[value] ?? value);
   const menuMap = useMemo(() => new Map(menus.map((m) => [m.id, m])), [menus]);
   const currentDeck = playback ? decks.find((d) => d.id === playback.deckId) : null;
