@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brownieyrie.github.io/stretch-guide/sitemap.xml
