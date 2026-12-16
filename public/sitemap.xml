@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://brownieyrie.github.io/stretch-guide/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://brownieyrie.github.io/stretch-guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brownieyrie.github.io/stretch-guide/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://brownieyrie.github.io/stretch-guide/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://brownieyrie.github.io/stretch-guide/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://brownieyrie.github.io/stretch-guide/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://brownieyrie.github.io/stretch-guide/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brownieyrie.github.io/stretch-guide/"/>
   </url>
+  <url><loc>https://brownieyrie.github.io/stretch-guide/en/</loc></url>
+  <url><loc>https://brownieyrie.github.io/stretch-guide/ko/</loc></url>
+  <url><loc>https://brownieyrie.github.io/stretch-guide/zh-cn/</loc></url>
+  <url><loc>https://brownieyrie.github.io/stretch-guide/es/</loc></url>
+  <url><loc>https://brownieyrie.github.io/stretch-guide/fr/</loc></url>
 </urlset>
