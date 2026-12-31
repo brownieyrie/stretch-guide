@@ -187,6 +187,20 @@ function App() {
 
   const routeLanguage = languageFromPath();\n  const language = routeLanguage || (settings.language === "auto" ? detectLanguage() : settings.language);
   const tr = (value) => language === "ja" ? value : (translations[language]?.[value] ?? translations.en[value] ?? value);
+  useEffect(() => {
+    const titles = {
+      ja: "Stretch Guide - 音声ガイド付きストレッチタイマー",
+      en: "Stretch Guide - Voice-Guided Stretching Timer",
+      ko: "Stretch Guide - 음성 안내 스트레칭 타이머",
+      "zh-CN": "Stretch Guide - 语音指导拉伸计时器",
+      es: "Stretch Guide - Temporizador de estiramientos con voz",
+      fr: "Stretch Guide - Minuteur d’étirements guidés par la voix"
+    };
+    document.documentElement.lang = language === "zh-CN" ? "zh-CN" : language;
+    document.title = titles[language] || titles.en;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = titles[language] || titles.en;
+  }, [language]);
   const menuMap = useMemo(() => new Map(menus.map((m) => [m.id, m])), [menus]);
   const currentDeck = playback ? decks.find((d) => d.id === playback.deckId) : null;
   const currentMenu = currentDeck ? menuMap.get(currentDeck.menuIds[playback.menuIndex]) : null;
@@ -554,7 +568,7 @@ function App() {
           </section>
         )}
 
-        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>{tr("設定")}</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">{tr("表示言語")}<select value={routeLanguage || settings.language || "auto"} onChange={(e) => { const nextLanguage = e.target.value; setSettings({ ...settings, language: nextLanguage }); window.location.assign(pathForLanguage(nextLanguage)); }}><option value="auto">{tr("端末の言語に合わせる")}</option><option value="ja">{tr("日本語")}</option><option value="en">{tr("英語")}</option><option value="ko">한국어</option><option value="zh-CN">简体中文</option><option value="es">Español</option><option value="fr">Français</option></select></label><label className="field-label">{tr("読み上げ速度")} <strong>{Number(settings.speechRate).toFixed(1)} {tr("倍")}</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">{tr("読み上げ音量")} <strong>{Math.round((settings.speechVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.speechVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, speechVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("1秒ごとのカウント音量（ピッ）")} <strong>{Math.round((settings.tickVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.tickVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, tickVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("メニュー切り替え音量（ポーン）")} <strong>{Math.round((settings.transitionVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.transitionVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, transitionVolume: Number(e.target.value) })} /></label><p className="muted">{tr("設定はこの端末のブラウザに自動保存されます。")}</p></div></section>}
+        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>{tr("設定")}</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">{tr("表示言語")}<select value={routeLanguage || settings.language || "auto"} onChange={(e) => { const nextLanguage = e.target.value; const nextSettings = { ...settings, language: nextLanguage }; localStorage.setItem("settings", JSON.stringify(nextSettings)); setSettings(nextSettings); window.location.assign(pathForLanguage(nextLanguage)); }}><option value="auto">{tr("端末の言語に合わせる")}</option><option value="ja">{tr("日本語")}</option><option value="en">{tr("英語")}</option><option value="ko">한국어</option><option value="zh-CN">简体中文</option><option value="es">Español</option><option value="fr">Français</option></select></label><label className="field-label">{tr("読み上げ速度")} <strong>{Number(settings.speechRate).toFixed(1)} {tr("倍")}</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">{tr("読み上げ音量")} <strong>{Math.round((settings.speechVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.speechVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, speechVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("1秒ごとのカウント音量（ピッ）")} <strong>{Math.round((settings.tickVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.tickVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, tickVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("メニュー切り替え音量（ポーン）")} <strong>{Math.round((settings.transitionVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.transitionVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, transitionVolume: Number(e.target.value) })} /></label><p className="muted">{tr("設定はこの端末のブラウザに自動保存されます。")}</p></div></section>}
       </main>
       <footer className="footer">STRETCH GUIDE <span>·</span> MOVE AT YOUR OWN PACE</footer>
     </div>
