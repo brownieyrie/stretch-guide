@@ -185,7 +185,8 @@ function App() {
   useEffect(() => localStorage.setItem("settings", JSON.stringify(settings)), [settings]);
 
 
-  const routeLanguage = languageFromPath();\n  const language = routeLanguage || (settings.language === "auto" ? detectLanguage() : settings.language);
+  const routeLanguage = languageFromPath();
+  const language = routeLanguage || (settings.language === "auto" ? detectLanguage() : settings.language);
   const tr = (value) => language === "ja" ? value : (translations[language]?.[value] ?? translations.en[value] ?? value);
   useEffect(() => {
     const titles = {
