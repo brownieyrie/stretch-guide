@@ -200,6 +200,10 @@ function App() {
     document.title = titles[language] || titles.en;
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = titles[language] || titles.en;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = window.location.origin + window.location.pathname;
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = window.location.origin + window.location.pathname;
   }, [language]);
   const menuMap = useMemo(() => new Map(menus.map((m) => [m.id, m])), [menus]);
   const currentDeck = playback ? decks.find((d) => d.id === playback.deckId) : null;
