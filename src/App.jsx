@@ -74,6 +74,15 @@ const detectLanguage = () => {
 };
 const localeForLanguage = (language) => ({ja:"ja-JP",en:"en-US",ko:"ko-KR","zh-CN":"zh-CN",es:"es-ES",fr:"fr-FR"}[language] || "en-US");
 
+const languageFromPath = () => {
+  const segment = window.location.pathname.replace(/\\/+$/, "").split("/").pop()?.toLowerCase();
+  return ({ en: "en", ko: "ko", "zh-cn": "zh-CN", es: "es", fr: "fr" })[segment] || null;
+};
+const pathForLanguage = (language) => {
+  const base = "/stretch-guide/";
+  return language === "ja" || language === "auto" ? base : base + ({ en:"en", ko:"ko", "zh-CN":"zh-cn", es:"es", fr:"fr" }[language] || "") + "/";
+};
+
 const templateNames = {
   en: ["Rest & deep breathing","Crunches","Leg raises","Plank","Side plank (right)","Side plank (left)","Squats","Wide squats","Lunges (right)","Lunges (left)","Calf raises","Push-ups","Knee push-ups","Bird dog","Glute bridges","Cat-cow","Child's pose","Downward-facing dog","Cobra pose","Warrior I","Warrior II","Triangle pose","Tree pose","Seated forward fold","Bound angle pose","Pigeon pose (right)","Pigeon pose (left)","Chest stretch","Shoulder rolls","Side neck stretch (right)","Side neck stretch (left)","Triceps stretch","Biceps stretch","Hamstring stretch (right)","Hamstring stretch (left)","Quadriceps stretch (right)","Quadriceps stretch (left)","Calf stretch (right)","Calf stretch (left)","Hip flexor stretch (right)","Hip flexor stretch (left)"],
   ko: ["휴식 및 심호흡","크런치","레그 레이즈","플랭크","사이드 플랭크 (오른쪽)","사이드 플랭크 (왼쪽)","스쿼트","와이드 스쿼트","런지 (오른쪽)","런지 (왼쪽)","카프 레이즈","푸시업","무릎 푸시업","버드독","힙 브리지","캣카우","아기 자세","다운독","코브라 자세","전사 자세 I","전사 자세 II","삼각 자세","나무 자세","앉아서 전굴","나비 자세","비둘기 자세 (오른쪽)","비둘기 자세 (왼쪽)","가슴 스트레칭","어깨 돌리기","목 옆 스트레칭 (오른쪽)","목 옆 스트레칭 (왼쪽)","삼두근 스트레칭","이두근 스트레칭","햄스트링 스트레칭 (오른쪽)","햄스트링 스트레칭 (왼쪽)","허벅지 앞 스트레칭 (오른쪽)","허벅지 앞 스트레칭 (왼쪽)","종아리 스트레칭 (오른쪽)","종아리 스트레칭 (왼쪽)","고관절 굴곡근 스트레칭 (오른쪽)","고관절 굴곡근 스트레칭 (왼쪽)"],
@@ -176,7 +185,7 @@ function App() {
   useEffect(() => localStorage.setItem("settings", JSON.stringify(settings)), [settings]);
 
 
-  const language = settings.language === "auto" ? detectLanguage() : settings.language;
+  const routeLanguage = languageFromPath();\n  const language = routeLanguage || (settings.language === "auto" ? detectLanguage() : settings.language);
   const tr = (value) => language === "ja" ? value : (translations[language]?.[value] ?? translations.en[value] ?? value);
   const menuMap = useMemo(() => new Map(menus.map((m) => [m.id, m])), [menus]);
   const currentDeck = playback ? decks.find((d) => d.id === playback.deckId) : null;
@@ -545,7 +554,7 @@ function App() {
           </section>
         )}
 
-        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>{tr("設定")}</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">{tr("表示言語")}<select value={settings.language || "auto"} onChange={(e) => setSettings({ ...settings, language: e.target.value })}><option value="auto">{tr("端末の言語に合わせる")}</option><option value="ja">{tr("日本語")}</option><option value="en">{tr("英語")}</option><option value="ko">한국어</option><option value="zh-CN">简体中文</option><option value="es">Español</option><option value="fr">Français</option></select></label><label className="field-label">{tr("読み上げ速度")} <strong>{Number(settings.speechRate).toFixed(1)} {tr("倍")}</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">{tr("読み上げ音量")} <strong>{Math.round((settings.speechVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.speechVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, speechVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("1秒ごとのカウント音量（ピッ）")} <strong>{Math.round((settings.tickVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.tickVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, tickVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("メニュー切り替え音量（ポーン）")} <strong>{Math.round((settings.transitionVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.transitionVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, transitionVolume: Number(e.target.value) })} /></label><p className="muted">{tr("設定はこの端末のブラウザに自動保存されます。")}</p></div></section>}
+        {!playback && activeTab === "settings" && <section className="section"><div className="section-heading"><div><div className="eyebrow">PREFERENCES</div><h2>{tr("設定")}</h2></div></div><div className="editor-panel settings-panel"><label className="field-label">{tr("表示言語")}<select value={routeLanguage || settings.language || "auto"} onChange={(e) => { const nextLanguage = e.target.value; setSettings({ ...settings, language: nextLanguage }); window.location.assign(pathForLanguage(nextLanguage)); }}><option value="auto">{tr("端末の言語に合わせる")}</option><option value="ja">{tr("日本語")}</option><option value="en">{tr("英語")}</option><option value="ko">한국어</option><option value="zh-CN">简体中文</option><option value="es">Español</option><option value="fr">Français</option></select></label><label className="field-label">{tr("読み上げ速度")} <strong>{Number(settings.speechRate).toFixed(1)} {tr("倍")}</strong><input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={(e) => setSettings({ ...settings, speechRate: Number(e.target.value) })} /></label><label className="field-label">{tr("読み上げ音量")} <strong>{Math.round((settings.speechVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.speechVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, speechVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("1秒ごとのカウント音量（ピッ）")} <strong>{Math.round((settings.tickVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.tickVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, tickVolume: Number(e.target.value) })} /></label><label className="field-label">{tr("メニュー切り替え音量（ポーン）")} <strong>{Math.round((settings.transitionVolume ?? 0.7) * 100)}%</strong><input type="range" min="0" max="1" step="0.05" value={settings.transitionVolume ?? 0.7} onChange={(e) => setSettings({ ...settings, transitionVolume: Number(e.target.value) })} /></label><p className="muted">{tr("設定はこの端末のブラウザに自動保存されます。")}</p></div></section>}
       </main>
       <footer className="footer">STRETCH GUIDE <span>·</span> MOVE AT YOUR OWN PACE</footer>
     </div>
