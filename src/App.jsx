@@ -75,7 +75,7 @@ const detectLanguage = () => {
 const localeForLanguage = (language) => ({ja:"ja-JP",en:"en-US",ko:"ko-KR","zh-CN":"zh-CN",es:"es-ES",fr:"fr-FR"}[language] || "en-US");
 
 const languageFromPath = () => {
-  const segment = window.location.pathname.replace(/\\/+$/, "").split("/").pop()?.toLowerCase();
+  const segment = window.location.pathname.split("/").filter(Boolean).pop()?.toLowerCase();
   return ({ en: "en", ko: "ko", "zh-cn": "zh-CN", es: "es", fr: "fr" })[segment] || null;
 };
 const pathForLanguage = (language) => {
